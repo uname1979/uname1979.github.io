@@ -5,7 +5,6 @@
 <meta charset="utf-8">
 <meta content="initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no" name="viewport">
 <meta name="description" content="MMO RPG Стратегия нового поколения. Полная свобода, Небывалая вариативность, Абсолютное погружение.">
-<link href="/lib/three.min.js" rel="prefetch" as="script">
 <style>.new {}</style>
 <script>
 	//--------- генерация CSS
@@ -466,21 +465,21 @@ h6	{font-size: calc(var(--q)*2.4);	line-height: calc(var(--q) * 2.6); margin: ca
 <div id="hmain" class="hmain">
 
 	<div id="bmain" class="maxhide minhide t5">
-		<div id="back1" class="bkimg" style="background-image: url('/img/bg/Modal.jpg');"></div>
-		<div id="back2" class="bkimg" style="background-image: url('/img/bg/Modal.jpg');"></div>
-		<div id="back3" class="bkimg" style="background-image: url('/img/bg/Modal.jpg');"></div>
-		<div id="back4" class="bkimg" style="background-image: url('/img/bg/Modal.jpg');"></div>
-		<div id="back5" class="bkimg" style="background-image: url('/img/bg/Modal.jpg');"></div>
-		<div id="back6" class="bkimg" style="background-image: url('/img/bg/Modal.jpg');"></div>
-		<div id="back7" class="bkimg" style="background-image: url('/img/bg/Modal.jpg');"></div>
-		<div id="back8" class="bkimg" style="background-image: url('/img/bg/Modal.jpg');"></div>
+		<div id="back1" class="bkimg" style="background-image: url('/img/bg/10.webp');"></div>
+		<div id="back2" class="bkimg" style="background-image: url('/img/bg/10.webp');"></div>
+		<div id="back3" class="bkimg" style="background-image: url('/img/bg/10.webp');"></div>
+		<div id="back4" class="bkimg" style="background-image: url('/img/bg/10.webp');"></div>
+		<div id="back5" class="bkimg" style="background-image: url('/img/bg/10.webp');"></div>
+		<div id="back6" class="bkimg" style="background-image: url('/img/bg/10.webp');"></div>
+		<div id="back7" class="bkimg" style="background-image: url('/img/bg/10.webp');"></div>
+		<div id="back8" class="bkimg" style="background-image: url('/img/bg/10.webp');"></div>
 	</div>
 
 	<div id="rmain" class="maxhide minhide t5">
 
 		<!-- ===================== КАРТА ===================== -->
-		<div class="bab x0  y0  w5 h1 maxhide xmap c2 fll"><div><h2 id="m-player-money">12 500</h2><h6>Капитал</h6></div></div>
-		<div class="btn x8  y0  w3 h1 maxhide xmap bt4 flc" onclick="mm('jmap');"><h2>Журнал</h2></div>
+		<div class="bab x0  y0  w5 h1 maxhide xmap bt6 fll"><div><h3 id="m-player-money">$12500</h3><h6>капитал</h6></div></div>
+		<div class="btn x8  y0  w3 h1 maxhide xmap bt4 flc" onclick="mm('jmap');"><div><h6>Журнал</h6><h3>персонажа</h3></div></div>
 		<div class="bab x0  y9  w2 h2 maxhide xmap bt7 flc bbr"><div><h6>черный</h6><h2>Рынок</h2></div></div>
 		<div class="btn x7  y10 w1 h1 maxhide xmap bt4 flc" onclick="mmDay(-1);"><h4>◀</h4></div>
 		<div class="bab x8  y10 w2 h1 maxhide xmap bt6 flc"><div><h4 id="m-day">День 1</h4><h6 id="m-time">12:00</h6></div></div>
@@ -488,30 +487,30 @@ h6	{font-size: calc(var(--q)*2.4);	line-height: calc(var(--q) * 2.6); margin: ca
 		<div class="bab x2  y1  w9 h9 maxhide xmap bt6 flc br2" id="map-grid"  onclick="mm('shop');"><h6>...карта...</h6></div>
 
 		<!-- ===================== ТОЧКА ===================== -->
-		<div class="bab x0  y0  w5 h1 maxhide xshop c2 fll"><div><h3 id="p-name">Ларёк №1</h3><h6 id="p-type">Продуктовый</h6></div></div>
-		<div class="bab x0  y1  w2 h1 maxhide xshop bt0 fll"><div><h3 id="p-cash"   >5 000</h3><h6>касса</h6></div></div>
+		<div class="bab x0  y0  w5 h1 maxhide xshop c2 fll"><div><h3 id="p-name">Продуктовый</h3><h6 id="p-type">ларёк</h6></div></div>
+		<div class="bab x0  y1  w2 h1 maxhide xshop bt0 fll"><div><h3 id="p-cash"   >$5000</h3><h6>касса</h6></div></div>
 		<div class="bab x0  y2  w2 h1 maxhide xshop bt0 fll"><div><h3 id="p-stock">10 / 50</h3><h6>склад</h6></div></div>
 		<div class="bab x0  y3  w2 h1 maxhide xshop bt0 fll"><div><h3 id="p-sales"      >0</h3><h6>продажи</h6></div></div>
-		<div class="bab x0  y4  w2 h1 maxhide xshop bt0 fll"><div><h3 id="p-revenue"    >0</h3><h6>выручка</h6></div></div>
-		<div class="btn x8  y0  w3 h1 maxhide xshop bt4 flc" onclick="mm('jshop');"><h2>Журнал</h2></div>
+		<div class="bab x0  y4  w2 h1 maxhide xshop bt0 fll"><div><h3 id="p-revenue"   >$0</h3><h6>выручка</h6></div></div>
+		<div class="btn x8  y0  w3 h1 maxhide xshop bt4 flc" onclick="mm('jshop');"><div><h6>Журнал</h6><h3>магазина</h3></div></div>
 		<div class="btn x0  y9  w2 h2 maxhide xshop bt4 flc" onclick="mm('map');"><h2>Карта</h2></div></div>
-		<div class="btn x2  y10 w3 h1 maxhide xshop bt1 flc" onclick="alSell();"><h4>Продать</h4></div>
-		<div class="btn x5  y10 w3 h1 maxhide xshop bt4 flc" onclick="alInvest();"><h4>Вложить</h4></div>
-		<div class="btn x8  y10 w3 h1 maxhide xshop bt4 flc" onclick="alWithdraw();"><h4>Изъять</h4></div>
+		<div class="btn x2  y10 w3 h1 maxhide xshop bt1 flc" onclick="alSell();"><h2>Продать</h2></div>
+		<div class="btn x5  y10 w3 h1 maxhide xshop bt4 flc" onclick="alInvest();"><h2>Вложить</h2></div>
+		<div class="btn x8  y10 w3 h1 maxhide xshop bt4 flc" onclick="alWithdraw();"><h2>Изъять</h2></div>
 		<div class="bab x2  y1  w9 h9 maxhide xshop bt6 flc br2" id="shop-grid"  onclick="mm('ware');"><h6>...витрина...</h6></div>
 
 		<!-- ===================== ТОВАР ===================== -->
-		<div class="bab x0  y0  w5 h1 maxhide xware c2 fll"><div><h3 id="w-name">Хлеб</h3><h6 id="w-point">Ларёк №1</h6></div></div>
-		<div class="bab x0  y1  w2 h1 maxhide xware bt0 fll"><div><h3 id="w-cost"   >18</h3><h6>закупка</h6></div></div>
-		<div class="bab x0  y2  w2 h1 maxhide xware bt0 fll"><div><h3 id="w-sell"   >30</h3><h6>продажа</h6></div></div>
+		<div class="bab x0  y0  w5 h1 maxhide xware c2 fll"><div><h3 id="w-name">Хлеб</h3><h6 id="w-point">Продуктовый ларёк</h6></div></div>
+		<div class="bab x0  y1  w2 h1 maxhide xware bt0 fll"><div><h3 id="w-cost"  >$18</h3><h6>закупка</h6></div></div>
+		<div class="bab x0  y2  w2 h1 maxhide xware bt0 fll"><div><h3 id="w-sell"  >$30</h3><h6>продажа</h6></div></div>
 		<div class="bab x0  y3  w2 h1 maxhide xware bt0 fll"><div><h3 id="w-stock"  >10</h3><h6>остаток</h6></div></div>
 		<div class="bab x0  y4  w2 h1 maxhide xware bt0 fll"><div><h3 id="w-current">10</h3><h6>продажи</h6></div></div>
 		<div class="btn x5  y0  w3 h1 maxhide xware bt4 flc" onclick="alAd();"><h4>Реклама</h4></div>
-		<div class="btn x8  y0  w3 h1 maxhide xware bt4 flc" onclick="mm('jware');"><h2>Журнал</h2></div>
+		<div class="btn x8  y0  w3 h1 maxhide xware bt4 flc" onclick="mm('jware');"><div><h6>Журнал</h6><h3>товара</h3></div></div>
 		<div class="btn x0  y9  w2 h2 maxhide xware bt4 flc" onclick="mm('shop');"><h2>Магазин</h2></div></div>
-		<div class="btn x2  y10 w3 h1 maxhide xware bt4 flc" onclick="alBuyOnce();"><h4>Купить</h4></div>
-		<div class="btn x5  y10 w3 h1 maxhide xware bt4 flc" onclick="alPeriodic();"><h4>Контракт</h4></div>
-		<div class="btn x8  y10 w3 h1 maxhide xware bt4 flc" onclick="alAutomation();"><h4>Авто</h4></div>
+		<div class="btn x2  y10 w3 h1 maxhide xware bt4 flc" onclick="alBuyOnce();"><h2>Купить</h2></div>
+		<div class="btn x5  y10 w3 h1 maxhide xware bt4 flc" onclick="alPeriodic();"><h2>Контракт</h2></div>
+		<div class="btn x8  y10 w3 h1 maxhide xware bt4 flc" onclick="alAutomation();"><h2>Авто</h2></div>
 		<div class="bab x2  y1  w9 h9 maxhide xware bt6 flc br2" id="ware-grid"><h6>...товар...</h6></div>
 
 
