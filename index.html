@@ -36,7 +36,6 @@
 		ssheet.insertRule(".ew" +i+" {width:  calc( var(--q) * " +i+");}");
 		ssheet.insertRule(".eh" +i+" {height: calc( var(--q) * " +i+");}");
 	}
-
 </script>
 <style>
 
@@ -52,15 +51,16 @@ body, .ava, .avac, .avan, .bkimg, .afr, .ftimg { background-size: cover; backgro
 
 :root {
 --tt: 0.65;
---tone: 160;
---brht: 50%;
+--tone: 30;
+--brht: 70%;
 --c0: rgb(250 250 250); --t0: rgba(0, 0, 0, 0.0); --c1: rgb(254  48  67); --t1: rgba(254,  48,  67, var(--tt)); --c2: hsl(var(--tone), 99%, 50%); --t2: hsla(var(--tone), 99%, 50%, var(--tt)); --c3: hsl(var(--tone), 99%, 30%); --t3: hsla(var(--tone), 99%, 30%, var(--tt)); --c4: hsl(var(--tone), 99%, 23%); --t4: hsla(var(--tone), 99%, 23%, var(--tt)); --c5: hsl(var(--tone), 99%, 15%); --t5: hsla(var(--tone), 99%, 15%, var(--tt)); --c6: hsl(var(--tone), 99%,  7%); --t6: hsla(var(--tone), 99%,  7%, var(--tt)); --c7: hsl(var(--tone),  0%, 18%); --t7: hsla(var(--tone),  0%, 30%, var(--tt)); --c8: hsl(var(--tone),  0%,  9%); --t8: hsla(var(--tone),  0%, 15%, var(--tt)); --c9: hsl(var(--tone),  0%,  5%); --t9: hsla(var(--tone),  0%,  5%, var(--tt));
 --linc0: linear-gradient(to right, var(--c0), var(--c0) 100%); --linc1: linear-gradient(to right, var(--c1), var(--c1) 100%); --linc2: linear-gradient(to right, var(--c2), var(--c2) 100%); --linc3: linear-gradient(to right, var(--c3), var(--c3) 100%); --linc4: linear-gradient(to right, var(--c4), var(--c4) 100%); --linc5: linear-gradient(to right, var(--c5), var(--c5) 100%); --linc6: linear-gradient(to right, var(--c6), var(--c6) 100%); --linc7: linear-gradient(to right, var(--c7), var(--c7) 100%); --linc8: linear-gradient(to right, var(--c8), var(--c8) 100%); --linc9: linear-gradient(to right, var(--c9), var(--c9) 100%);
 --lint0: linear-gradient(to right, rgba(250, 250, 250, var(--tt)), rgba(250, 250, 250, var(--tt)) 100%); --lint1: linear-gradient(to right, var(--t1), var(--t1) 100%); --lint2: linear-gradient(to right, var(--t2), var(--t2) 100%); --lint3: linear-gradient(to right, var(--t3), var(--t3) 100%); --lint4: linear-gradient(to right, var(--t4), var(--t4) 100%); --lint5: linear-gradient(to right, var(--t5), var(--t5) 100%); --lint6: linear-gradient(to right, var(--t6), var(--t6) 100%); --lint7: linear-gradient(to right, var(--t7), var(--t7) 100%); --lint8: linear-gradient(to right, var(--t8), var(--t8) 100%); --lint9: linear-gradient(to right, var(--t9), var(--t9) 100%);
 }
 
 /*заливки*/
-.bt0  {background: rgba( 0, 0, 0, 0.0);}
+.bt0 {background: rgba( 0, 0, 0, 0.0);}
+.btw {background: white; color: black}
 .x00 {left: 0; }
 .w00 {width:var(--rw);}
 
@@ -166,13 +166,13 @@ span sub {top: 0.3em; display: block; font-size: 60%; line-height: 0; position: 
 .mod3bl {position: absolute; left:0px; width:var(--rw); backdrop-filter: blur(5px); background: var(--lint7) no-repeat border-box bottom 0px left 0px / 100% 1px, var(--lint7) no-repeat border-box top 0px left 0px / 100% 1px, repeating-linear-gradient(hsla(0,0%,0%,.8), hsla(0,0%,3%,.8) calc(.4*var(--q)), hsla(0,0%,0%,.8) calc(.8*var(--q)));}
 .mod3tl {position: absolute; left:0px; height: calc((var(--q)*8)); width:var(--rw); background: var(--lint7) no-repeat border-box bottom 0px left 0px / 100% 1px, var(--lint7) no-repeat border-box top 0px left 0px / 100% 1px, var(--lint8) no-repeat border-box top 0px left 0px / 100% 100%, var(--t9) no-repeat border-box top 0px left 0px / 100% 100%;}
 .mod3bc {position: absolute; left:calc(var(--dlef)); height: calc(var(--q)*8); width: calc(var(--q)*8); background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="120" height="120"><path fill="%23fff" d="m60 102 7-6-31-31h66V55H36l31-31-7-6-42 42z"/></svg>') no-repeat border-box top 0px left 0px / contain, var(--lint7) no-repeat border-box bottom 0px left 0px / 100% 1px, var(--t7);}
-.mod3bx {position: absolute; left:calc(var(--dlef) + (var(--q)*172)); height: calc(var(--q)*8); width: calc(var(--q)*8); background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="120" height="120"><path fill="%23FFF" d="m101 29-6-7-33 33-33-33-7 7 33 33-33 33 7 6 33-33 33 33 6-6-33-33z"/></svg>') no-repeat border-box top 0px left 0px / contain, var(--lint7) no-repeat border-box bottom 0px left 0px / 100% 1px, var(--t7);}
+.mod3bx {position: absolute; left:calc(var(--dlef) + (var(--q)*102)); height: calc(var(--q)*8); width: calc(var(--q)*8); background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="120" height="120"><path fill="%23FFF" d="m101 29-6-7-33 33-33-33-7 7 33 33-33 33 7 6 33-33 33 33 6-6-33-33z"/></svg>') no-repeat border-box top 0px left 0px / contain, var(--lint7) no-repeat border-box bottom 0px left 0px / 100% 1px, var(--t7);}
 
 /*окно на полосу экрана аварийное*/
 .mod3bla {position: absolute; left:0px; width:var(--rw); backdrop-filter: blur(5px); background: var(--lint1) no-repeat border-box bottom 0px left 0px / 100% 1px, var(--lint1) no-repeat border-box top 0px left 0px / 100% 1px, repeating-linear-gradient(hsla(0,0%,0%,.8), hsla(0,0%,3%,.8) calc(.4*var(--q)), hsla(0,0%,0%,.8) calc(.8*var(--q)));}
 .mod3tla {position: absolute; left:0px; height: calc((var(--q)*8)); width:var(--rw); background: var(--lint1) no-repeat border-box bottom 0px left 0px / 100% 1px, var(--lint1) no-repeat border-box top 0px left 0px / 100% 1px, var(--lint8) no-repeat border-box top 0px left 0px / 100% 100%, var(--t9) no-repeat border-box top 0px left 0px / 100% 100%;}
 .mod3bca {position: absolute; left:calc(var(--dlef)); height: calc(var(--q)*8); width: calc(var(--q)*8); background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="120" height="120"><path fill="%23fff" d="m60 102 7-6-31-31h66V55H36l31-31-7-6-42 42z"/></svg>') no-repeat border-box top 0px left 0px / contain, var(--lint1) no-repeat border-box bottom 0px left 0px / 100% 1px, var(--lint1) no-repeat border-box top 0px left 0px / 100% 1px, var(--t7);}
-.mod3bxa {position: absolute; left:calc(var(--dlef) + (var(--q)*172)); height: calc(var(--q)*8); width: calc(var(--q)*8); background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="120" height="120"><path fill="%23FFF" d="m101 29-6-7-33 33-33-33-7 7 33 33-33 33 7 6 33-33 33 33 6-6-33-33z"/></svg>') no-repeat border-box top 0px left 0px / contain, var(--lint1) no-repeat border-box bottom 0px left 0px / 100% 1px, var(--lint1) no-repeat border-box top 0px left 0px / 100% 1px, var(--t7);}
+.mod3bxa {position: absolute; left:calc(var(--dlef) + (var(--q)*102)); height: calc(var(--q)*8); width: calc(var(--q)*8); background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="120" height="120"><path fill="%23FFF" d="m101 29-6-7-33 33-33-33-7 7 33 33-33 33 7 6 33-33 33 33 6-6-33-33z"/></svg>') no-repeat border-box top 0px left 0px / contain, var(--lint1) no-repeat border-box bottom 0px left 0px / 100% 1px, var(--lint1) no-repeat border-box top 0px left 0px / 100% 1px, var(--t7);}
 
 /*форма*/
 .form_field { font-family: 'DAOFont'; border: 0; background: var(--c9); border-bottom: 4px solid var(--c7); color: var(--c7); outline: 0; font-size: calc(var(--q)*4);  transition: border-color 0.2s; text-align: center;}
@@ -183,13 +183,6 @@ span sub {top: 0.3em; display: block; font-size: 60%; line-height: 0; position: 
 /*форма с паролем*/
 .password-control {	background: url(/ico/main/view.svg) 0 0 no-repeat; background-size: contain; background-position-x: center; background-position-y: top;}
 .password-control.view { background: url(/ico/main/no-view.svg) 0 0 no-repeat; background-size: contain; background-position-x: center; background-position-y: top;}
-
-/*админка*/
-.btk	{background: #ff3500;}
-.btkrn	{background: var(--lint9) no-repeat border-box bottom 0px left  0px / 100% 1px, var(--lint4) no-repeat border-box top    0px right 0px / 1px 100%, #cc3500 no-repeat border-box top 0px left 0px / 100% 100%;}
-.btkrp	{background: var(--lint9) no-repeat border-box bottom 0px left  0px / 100% 1px, var(--lint4) no-repeat border-box top    0px right 0px / 1px 100%, #993500 no-repeat border-box top 0px left 0px / 100% 100%;}
-.btkrs	{background: var(--lint9) no-repeat border-box bottom 0px left  0px / 100% 1px, var(--lint2) no-repeat border-box top    0px right 0px / 3px 100%, #ff3500 no-repeat border-box top 0px left 0px / 100% 100%;}
-
 
 /*предметы*/
 .invel:hover > .ftrico {filter: brightness(1.5);}
@@ -249,9 +242,9 @@ svg {max-width: 100%;max-height: 100%;object-fit: contain; fill:white;}
 .btone	{filter: brightness(0.6) sepia(1) saturate(2) hue-rotate(calc((var(--tone) - 38) * 1deg));}
 
 /*кнопочки*/
-.rbtn	{border-radius: 100%; border: calc(var(--q)* 0.3) solid var(--t2); outline: calc(var(--q)* 0.7) double var(--t4);}
+.rbtn	{border-radius: 100%; border: calc(var(--q)* 0.3) solid var(--t2); outline: calc(var(--q)*0.7) double var(--t4);}
 .bab, .btn, .bax { display: block; position: absolute;  white-space: nowrap; font-family: 'DAOFont'; }
-.btn	{border-bottom-right-radius:	calc(var(--q)*2); border-left:	solid var(--c2) 2px; cursor: pointer; overflow: hidden;}
+.btn	{border-bottom-right-radius: calc(var(--q)*2); border-left:	solid var(--c2) calc(var(--q)*0.5); cursor: pointer; overflow: hidden;}
 
 /*флексы*/
 .bfn	{display: block; position: relative; margin: 0;}
@@ -282,13 +275,13 @@ svg {max-width: 100%;max-height: 100%;object-fit: contain; fill:white;}
 .thov{transition: 0.2s;}
 .thov:hover{transform: scale(1.1); opacity: 1;/*z-index:99;*/ }
 label:hover::before, a:hover::before, .hov:hover::before, .hov:focus::before, .btn:hover::before {content: ''; position: absolute;  top: 0; left: 0; width: 100%; height: 100%; background: inherit; filter: blur(5px) brightness(2) opacity(0.3) !important; mix-blend-mode: screen; z-index: -1;}
-label:hover, a:hover, .hov:hover, .hov:focus, .btn:hover {box-shadow: 0px 0px calc(var(--q)*1) var(--bg-hover, var(--background-color)), 0px 0px calc(var(--q)*2) var(--bg-hover, var(--background-color)), 0px 0px calc(var(--q)*3) var(--bg-hover, var(--background-color))); filter: brightness(1.2);}
+label:hover, a:hover, .hov:hover, .hov:focus, .btn:hover {box-shadow: 0px 0px calc(var(--q)*1) var(--bg-hover, var(--c2)), 0px 0px calc(var(--q)*2) var(--bg-hover, var(--c2)), 0px 0px calc(var(--q)*3) var(--bg-hover, var(--c2)); filter: brightness(1.2); }
 .hovun {display: none;}
 .hov:hover .hovun {display: block;}
 .hovuni {display: none;}
 .hov:hover .hovuni {display: inline;}
 .hov:hover > .avac{filter: brightness(1.5);}
-.selected {filter: brightness(1.5); contrast(1.5);}
+.selected {filter: brightness(1.5) contrast(1.5);}
 .selected::before {content: ''; position: absolute;  top: 0; left: 0; width: 100%; height: 100%; background: inherit; filter: blur(5px) brightness(2) opacity(0.3) !important; mix-blend-mode: screen; z-index: -1;}
 .navupb:hover {fill:var(--c1);}
 
@@ -307,7 +300,7 @@ h6	{font-size: calc(var(--q)*2.4);	line-height: calc(var(--q) * 2.6); margin: ca
 
 /*баджи*/
 .badge:after {content: attr(value); text-align: center; display: flex; font-size: calc(var(--q)*2); position: absolute; }
-.bdg:after  {content: attr(value); text-align: center; display: flex; font-size: calc(var(--q)*2); position: absolute; background-color: var(--c1); padding-left: calc(var(--q)); border-radius: calc(var(--q)*2); padding-right: calc(var(--q));}
+.bdg:after   {content: attr(value); text-align: center; display: flex; font-size: calc(var(--q)*2); position: absolute; background-color: var(--c1); padding-left: calc(var(--q)); border-radius: calc(var(--q)*2); padding-right: calc(var(--q));}
 .bdgrt:after {content: attr(value); text-align: center; display: flex; font-size: calc(var(--q)*2); position: absolute; background-color: var(--c1); padding-left: calc(var(--q)); border-radius: calc(var(--q)*2); padding-right: calc(var(--q)); right:0; top:0;}
 
 /*анимашки привлекающие*/
@@ -369,21 +362,17 @@ h6	{font-size: calc(var(--q)*2.4);	line-height: calc(var(--q) * 2.6); margin: ca
 
 
 <script>
-	//---------------   навигация по интерфесу
-	const sMAX=999999999999;
-	var qq, dtop, dlef, rw, rh, s, ss;
-	var mocount=0, mostorage=[];
-	var lastnav='';
-	var USER={};
-	var mcblock=true;
+	document.oncontextmenu=cmenu; function cmenu(){return false;}
+	const sMAX=999999999999, seed=150;
+	var qq, dtop, dlef, rw, rh, tw, th, s='';
+	var mocount=0, mostorage=[], lastnav='', mcblock=true;
 	const qU=document.querySelector.bind(document);
 	const qAll=document.querySelectorAll.bind(document);
 	const byId=document.getElementById.bind(document);
 	const byCl=document.getElementsByClassName.bind(document);
 	const bTag=document.getElementsByTagName.bind(document);
 	const bPrp=document.documentElement.style.setProperty.bind(document.documentElement.style);
-	function fDi(targetId, html){const fragment=document.createRange().createContextualFragment(html); if(!targetId) return fragment; const c=document.getElementById(targetId); if(!c) return; c.replaceChildren(fragment); }
-	//------------------------------ вспомогательные функции
+	const fDi=(targetId, html)=>{const fragment=document.createRange().createContextualFragment(html); if(!targetId) return fragment; const c=document.getElementById(targetId); if(!c) return; c.replaceChildren(fragment); };
 	const mr=function(a){byId(a).classList.remove("minhide");};
 	const ml=function(a){byId(a).classList.add("minhide");}
 	const sr=function(a){byId(a).classList.remove("maxhide");};
@@ -391,7 +380,7 @@ h6	{font-size: calc(var(--q)*2.4);	line-height: calc(var(--q) * 2.6); margin: ca
 	const ca=function(a,c){byId(a).classList.add(c);};
 	const cr=function(a,c){byId(a).classList.remove(c);};
 	const cls=function(a,rem,add){ const el=byId(a).classList; if(rem) el.remove(rem); if(add) el.add(add);};
-	const chk =function(a,v=true){byId(a).checked=v;};
+	const chk=function(a,v=true){byId(a).checked=v;};
 	const uchk=function(a){byId(a).checked=false;};
 	const tchk=function(a){const e=byId(a); e.checked=!e.checked;};
 	const mo=function(a){if(!mostorage.includes(a)){ mostorage[mocount]=a; mocount++; sr(a);}};
@@ -402,62 +391,122 @@ h6	{font-size: calc(var(--q)*2.4);	line-height: calc(var(--q) * 2.6); margin: ca
 	const ma=function(a){mostorage[mocount]='modalalert'; mocount++; byId('modalalertmess').innerHTML=a; sr('modalalert');}
 	const mhr=function(a){qAll(".header").forEach(function(el){el.classList.remove("minhide");}); qAll(".footer").forEach(function(el){el.classList.remove("minhide");});}
 	const mhl=function(a){qAll(".header").forEach(function(el){el.classList.add("minhide");}); qAll(".footer").forEach(function(el){el.classList.add("minhide");});}
-	ls=new Proxy({},{
-		get(_, key){const value=localStorage.getItem(key); try{return value ? JSON.parse(value) : undefined;}catch{return value;}},
-		set(_, key, value) {localStorage.setItem(key, JSON.stringify(value));return true;}
-	});
-	const mm=function(a){
-		qAll(".x"+lastnav).forEach(function(el){el.classList.add("maxhide");});
-		qAll(".h"+lastnav).forEach(function(el){el.classList.add("bt0");});
-		qAll(".h"+lastnav).forEach(function(el){el.classList.remove("btone");});
-		qAll(".x"+a      ).forEach(function(el){el.classList.remove("maxhide");});
-		qAll(".h"+a      ).forEach(function(el){el.classList.add("btone");});
-		qAll(".h"+a      ).forEach(function(el){el.classList.remove("bt0");});
-		lastnav=a;
-	}
-	function show_hide_password(target, pwid){ if(byId(pwid).getAttribute('type') == 'password') { target.classList.add('view'); byId(pwid).setAttribute('type', 'text'); } else { target.classList.remove('view'); byId(pwid).setAttribute('type', 'password'); }}
-	function validMail(mail){ return /^(([^<>()\[\]\.,;:\s@\"]+(\.[^<>()\[\]\.,;:\s@\"]+)*)|(\".+\"))@(([^<>()\.,;\s@\"]+\.{0,1})+([^<>()\.,;:\s@\"]{2,}|[\d\.]+))$/.test(mail); }
-	function pad(num, size){ let s="000000000"+num; return s.substr(s.length-size); } //нули в начало
-	function unix2ymdhm(unix_timestamp) {
-		let utm=Number(unix_timestamp);
-		if(USER.options.tmr==1) utm+=ctimeZones[USER.options.utc].ofs;
-		const date=new Date(utm * 1000);
-		const day=("0"+date.getDate()).slice(-2);
-		const month=("0"+(date.getMonth()+1)).slice(-2);
-		const year=date.getFullYear().toString().slice(-2);
-		const fullYear=date.getFullYear();
-		let hours=date.getHours();
-		const minutes=("0"+date.getMinutes()).slice(-2);
-		let ampm='';
-		if(USER.options.ddt==1 || USER.options.ddt==2){ampm=hours>=12 ? 'PM':'AM'; hours=hours%12; hours=hours?hours:12; hours=("0"+hours).slice(-2); }else{ hours=("0"+hours).slice(-2);}
-		if(USER.options.ddt==0){return day+'/'+month+'/'+year+' '+hours+':'+minutes; // EU: дд/мм/гг 24ч
-		}else if(USER.options.ddt==1){return month+'/'+day+'/'+year+' '+hours+':'+minutes+' '+ampm; // US: мм/дд/гг 12ч
-		}else if(USER.options.ddt==2){return day+'/'+month+'/'+year+' '+hours+':'+minutes+' '+ampm; // UK: дд/мм/гг 12ч
-		}else if(USER.options.ddt==3){return fullYear+'-'+month+'-'+day+' '+hours+':'+minutes; // ISO: гггг-мм-дд 24ч
-		}else{return fullYear+'-'+month+'-'+day+' '+hours+':'+minutes;
-		}
-	}
-	function seconds3dhms(seconds){
-		let days=Math.floor(seconds/(24*60*60)); seconds-=days*(24*60*60);
-		let hours=Math.floor(seconds/(60*60)); seconds-=hours*(60*60);
-		let minutes=Math.floor(seconds/60); seconds-=minutes*60;
-		let fMinutes=String(minutes).padStart(2, '0');
-		let fSeconds=String(~~seconds).padStart(2, '0');
-		let result='';
-		if(days>0) result+=days+"d ";
-		if(hours>0) result+=String(hours).padStart(2, '0')+":";
-		if(minutes>0 || seconds>0) result+=fMinutes+":"+fSeconds;
-		return result;
-	}
-	const nd=()=>~~((+new Date())/1000);
-	const ndd=()=>((+new Date())/1000);
-	const nds=()=>((+new Date())*1);
-	function kmf(num){return new Intl.NumberFormat('en', {notation:'compact', compactDisplay:'short' }).format(num).replace('K', 'k'); }
-	function rand(a){ var t=a+seed*5000000; t+=0x6D2B79F5; t=Math.imul(t^t>>>15, t|1); t^=t+Math.imul(t^t>>>7, t|61); t=((t^t>>>14)>>>0)/4294967296; return t ;}
-	window.addEventListener('visibilitychange', function() { window.visualViewport.scale=1; if(document.hidden === true) return; /*console.log('Вернулся');*/}, false);
+	const mm=function(a){qAll(".x"+lastnav).forEach(function(el){el.classList.add("maxhide");}); qAll(".h"+lastnav).forEach(function(el){el.classList.add("bt0");}); qAll(".h"+lastnav).forEach(function(el){el.classList.remove("btone");}); qAll(".x"+a).forEach(function(el){el.classList.remove("maxhide");}); qAll(".h"+a).forEach(function(el){el.classList.add("btone");}); qAll(".h"+a).forEach(function(el){el.classList.remove("bt0");}); lastnav=a; }
+	const pad=(num, size)=>("000000000"+num).slice(-size);
+	const kmf=function(num){return new Intl.NumberFormat('en', {notation:'compact', compactDisplay:'short' }).format(num).replace('K', 'k'); };
+	const tick2time=function(tick){ const day=Math.floor(tick/1440); const min=tick%1440; const h=Math.floor(min/60), m=min%60; return {day:day, h:h, m:m};};
+	const rand=function(a){ let t=a+seed*5000000; t+=0x6D2B79F5; t=Math.imul(t^t>>>15, t|1); t^=t+Math.imul(t^t>>>7, t|61); t=((t^t>>>14)>>>0)/4294967296; return t; };
+	ls=new Proxy({},{ get(_, key){const value=localStorage.getItem(key); try{return value ? JSON.parse(value) : undefined;}catch{return value;}}, set(_, key, value) {localStorage.setItem(key, JSON.stringify(value));return true;}});
+	window.addEventListener('visibilitychange', function() { window.visualViewport.scale=1; if(document.hidden === true) return;}, false);
 	window.addEventListener('resize', interfaceresize);
 	function interfaceresize(){ rw=window.innerWidth; rh=window.innerHeight; bPrp('--rw',`${rw}px`); bPrp('--rh',`${rh}px`); tw=th=Math.min(rw,rh)-20; dlef=(rw-tw)/2; dtop=(rh-th)/2; qq=th/110; bPrp('--q',`${qq}px`); bPrp('--tw',`${tw}px`); bPrp('--th',`${th}px`); bPrp('--dtop',`${dtop}px`); bPrp('--dlef',`${dlef}px`); }
-	interfaceresize();
+
+</script>
+
+<script>
+const datapoint=[[0,0],[176,59],[164,75],[157,85],[203,116],[207,123],[216,142],[205,154],[190,170],[176,180],[142,178],[123,171],[110,168],[94,160],[86,154],[75,132],[83,121],[92,109],[108,99],[52,130],[90,83],[59,133],[29,128],[17,125],[59,141],[52,148],[40,153],[14,163],[1,172],[118,186],[110,210],[94,236],[220,109],[233,101],[215,135],[229,147],[245,152],[259,155],[0,117],[224,187],[258,194],[81,179],[65,188],[26,157],[127,94],[141,91],[186,99],[169,91],[196,107],[259,121],[80,147],[151,118],[163,125],[148,144],[145,134],[140,121],[223,133],[235,128],[203,178],[196,161],[76,138],[131,107],[189,132],[168,121],[176,112],[181,106],[159,139],[183,144],[187,147],[140,130],[143,127],[149,127],[113,130],[102,127],[92,123],[141,148],[135,156],[130,159],[170,116],[191,125],[161,121],[165,133],[166,151],[150,131],[120,127],[87,113],[79,125],[106,119],[118,111],[103,102],[104,135],[107,145],[118,155],[112,151],[127,133],[136,140],[145,138],[154,152],[161,169],[177,134],[137,116],[228,116],[118,95],[161,80],[98,105],[95,175],[158,180],[129,101],[141,99],[149,100],[178,95],[158,161],[182,121]];
+const dataroad=[[3,47],[47,110],[110,46],[46,48],[48,4],[1,2],[2,103],[103,3],[4,5],[5,34],[34,6],[6,7],[7,59],[59,8],[8,9],[9,106],[106,10],[10,11],[11,12],[12,13],[13,14],[14,50],[50,60],[60,15],[15,86],[86,16],[16,85],[85,17],[17,104],[104,89],[89,18],[18,102],[102,44],[44,45],[45,3],[18,20],[15,21],[21,19],[19,22],[22,23],[21,24],[24,25],[25,26],[26,43],[43,27],[27,28],[11,29],[29,30],[30,31],[4,32],[32,33],[6,35],[35,36],[36,37],[39,40],[12,105],[105,41],[41,42],[51,80],[80,52],[52,81],[81,66],[66,53],[53,96],[96,54],[52,63],[63,78],[78,64],[64,65],[67,68],[55,84],[84,72],[72,73],[73,74],[74,16],[53,75],[75,76],[76,77],[77,11],[23,38],[44,107],[107,61],[46,65],[34,56],[56,57],[57,49],[39,58],[58,8],[6,62],[67,62],[78,112],[112,79],[79,62],[66,82],[61,100],[100,55],[55,51],[54,69],[69,70],[70,71],[71,83],[54,83],[70,55],[73,87],[18,88],[73,90],[90,91],[91,93],[93,92],[77,92],[84,94],[94,95],[75,95],[96,95],[94,69],[53,97],[97,111],[111,98],[81,99],[62,99],[32,101],[107,108],[108,109]];
+const datadoor=[[100,75,20],[153,76,103],[141,86,45],[127,90,44],[114,92,102],[80,86,20],[99,99,89],[95,102,104],[88,106,17],[82,111,85],[78,119,16],[72,125,86],[51,119,19],[33,121,22],[34,140,26],[88,162,13],[92,170,105],[79,156,14],[68,151,50],[68,138,60],[61,157,25],[206,172,58],[206,162,59],[225,152,35],[229,137,56],[219,129,56],[232,125,57],[239,131,57],[227,93,33],[213,105,32],[200,105,48],[188,96,46],[193,99,46],[170,109,64],[184,107,65],[162,115,78],[176,128,99],[178,141,67],[189,153,68],[193,143,68],[162,154,82],[148,153,97],[167,167,98],[134,150,76],[126,154,77],[116,149,93],[110,142,91],[99,136,90],[92,118,74],[98,114,87],[110,115,87],[123,109,88],[115,126,84],[121,122,84],[122,138,94],[134,118,55],[150,112,51],[156,114,51],[150,124,71],[136,127,69],[140,136,96],[156,134,66],[159,126,52],[155,121,80],[167,139,81],[131,141,95],[114,132,72],[98,142,90],[141,114,100],[139,94,108],[154,101,109],[146,95,109],[179,102,65],[180,92,110],[120,91,102],[156,149,97],[152,164,111],[162,159,111],[140,156,76],[183,116,112],[188,119,112],[197,125,79],[184,130,62]];
+
+class Residents{
+	constructor(count=500, speed=1.0){
+		this.MANSPEED=speed;
+		this.count=count;
+		this.people=[];
+		this.link={};
+		this.way={};
+		this.goals=[];
+		this.crtMap();
+		this.crtPeople();
+	}
+	rnd(a,b){ return a+Math.random()*(b-a); }
+	pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+	addLink(a,b){ if(!this.link[a]) this.link[a]=[]; if(!this.link[b]) this.link[b]=[]; this.link[a].push(b); this.link[b].push(a); }
+	distP(a,b){ return Math.hypot(datapoint[a][0]-datapoint[b][0], datapoint[a][1]-datapoint[b][1]); }
+	crtWay(goal){// кратчайшие пути от всех точек к одной цели
+		let len={}, next={}, queue=[goal];
+		len[goal]=0;
+		while(queue.length){
+			let a=queue.shift();
+			this.link[a].forEach(b=>{
+				let d=len[a]+this.distP(a,b);
+				if(len[b]===undefined || d<len[b]){ len[b]=d; next[b]=a; queue.push(b); }
+			});
+		}
+		this.way[goal]=next;
+	}
+	crtMap(){// построить граф и цели
+		for(let i=0;i<dataroad.length;i++) this.addLink(dataroad[i][0], dataroad[i][1]);
+		for(let i=0;i<datadoor.length;i++){
+			datapoint[1001+i]=[datadoor[i][0], datadoor[i][1]];
+			this.addLink(datadoor[i][2], 1001+i);
+			this.goals.push(1001+i);
+		}
+		for(let k in this.link) if(k<1001 && this.link[k].length==1) this.goals.push(Number(k));
+		this.goals.forEach(g=>this.crtWay(g));
+	}
+	newTrip(man){// новая цель: выходим из точки man.from
+		for(let i=0;i<50;i++){
+			man.goal=this.pick(this.goals);
+			if(man.goal!=man.from && this.way[man.goal][man.from]!==undefined){ man.to=this.way[man.goal][man.from]; return; }
+		}
+		man.from=this.pick(this.goals);
+		man.x=datapoint[man.from][0]+man.ox;
+		man.y=datapoint[man.from][1]+man.oy;
+		man.wait=1;
+	}
+	crtPeople(){// один раз при запуске
+		let s='';
+		for(let i=0;i<this.count;i++) s+='<div class="man" id="man'+i+'"></div>';
+		byId('back1').insertAdjacentHTML('beforeend', s);
+		for(let i=0;i<this.count;i++){
+			let from=this.pick(this.goals);
+			let man={ el:byId('man'+i), from:from, wait:0, ox:this.rnd(-0.6,0.6), oy:this.rnd(-0.6,0.6), x:0, y:0 };
+			man.x=datapoint[from][0]+man.ox;
+			man.y=datapoint[from][1]+man.oy;
+			this.newTrip(man);
+			this.moveMan(man, this.rnd(0,60));
+			this.people.push(man);
+			this.rfrMan(man);
+		}
+	}
+	moveMan(man,dt){// продвинуть жителя на dt секунд
+		while(dt>0){
+			if(man.wait>0){
+				let t=Math.min(dt,man.wait);
+				man.wait-=t;
+				dt-=t;
+				if(man.wait<=0) this.newTrip(man);
+				continue;
+			}
+			let p=datapoint[man.to];
+			let dx=p[0]+man.ox-man.x, dy=p[1]+man.oy-man.y;
+			let len=Math.hypot(dx,dy), step=this.MANSPEED*dt;
+			if(step<len){
+				man.x+=dx/len*step;
+				man.y+=dy/len*step;
+				return;
+			}
+			man.x+=dx;
+			man.y+=dy;
+			dt-=len/this.MANSPEED;
+			man.from=man.to;
+			if(man.from==man.goal) man.wait=this.rnd(3,15);
+			else man.to=this.way[man.goal][man.from];
+		}
+	}
+	rfrMan(man){// поставить див на место
+		man.el.style.opacity= man.wait>0?0:1;
+		man.el.style.transform='translate(calc(var(--w)*'+man.x.toFixed(2)+'), calc(var(--w)*'+man.y.toFixed(2)+'))';
+	}
+	update(dt){// тик
+		for(let i=0;i<this.people.length;i++){
+			let man=this.people[i];
+			this.moveMan(man, dt);
+			this.rfrMan(man);
+		}
+	}
+}
 </script>
 </head>
 
@@ -465,152 +514,308 @@ h6	{font-size: calc(var(--q)*2.4);	line-height: calc(var(--q) * 2.6); margin: ca
 <div id="hmain" class="hmain">
 
 	<div id="bmain" class="maxhide minhide t5">
-		<div id="back1" class="bkimg" style="background-image: url('/img/bg/10.webp');"></div>
-		<div id="back2" class="bkimg" style="background-image: url('/img/bg/10.webp');"></div>
-		<div id="back3" class="bkimg" style="background-image: url('/img/bg/10.webp');"></div>
-		<div id="back4" class="bkimg" style="background-image: url('/img/bg/10.webp');"></div>
-		<div id="back5" class="bkimg" style="background-image: url('/img/bg/10.webp');"></div>
-		<div id="back6" class="bkimg" style="background-image: url('/img/bg/10.webp');"></div>
-		<div id="back7" class="bkimg" style="background-image: url('/img/bg/10.webp');"></div>
-		<div id="back8" class="bkimg" style="background-image: url('/img/bg/10.webp');"></div>
+		<div id="back1" class="bkimg" style="background-image: url('/img/bg/09.webp');"></div>
+		<div id="back2" class="bkimg" style="background-image: url('/img/bg/11.webp');"></div>
+		<div id="back3" class="bkimg" style="background-image: url('/img/bg/12.webp');"></div>
+		<div id="back4" class="bkimg" style="background-image: url('/img/bg/13.webp');"></div>
+		<div id="back5" class="bkimg" style="background-image: url('/img/bg/15.webp');"></div>
+		<div id="back6" class="bkimg" style="background-image: url('/img/bg/15.webp');"></div>
 	</div>
 
 	<div id="rmain" class="maxhide minhide t5">
 
-		<!-- ===================== КАРТА ===================== -->
-		<div class="bab x0  y0  w5 h1 maxhide xmap bt6 fll"><div><h3 id="m-player-money">$12500</h3><h6>капитал</h6></div></div>
-		<div class="btn x8  y0  w3 h1 maxhide xmap bt4 flc" onclick="mm('jmap');"><div><h6>Журнал</h6><h3>персонажа</h3></div></div>
-		<div class="bab x0  y9  w2 h2 maxhide xmap bt7 flc bbr"><div><h6>черный</h6><h2>Рынок</h2></div></div>
-		<div class="btn x7  y10 w1 h1 maxhide xmap bt4 flc" onclick="mmDay(-1);"><h4>◀</h4></div>
-		<div class="bab x8  y10 w2 h1 maxhide xmap bt6 flc"><div><h4 id="m-day">День 1</h4><h6 id="m-time">12:00</h6></div></div>
-		<div class="btn x10 y10 w1 h1 maxhide xmap bt4 flc" onclick="mmDay(1);"><h4>▶</h4></div>
-		<div class="bab x2  y1  w9 h9 maxhide xmap bt6 flc br2" id="map-grid"  onclick="mm('shop');"><h6>...карта...</h6></div>
+		<!-- ===================== КАРТА ===================== 
+			bdgrt value="100"
+			-->
+		<style>
+			.skhall {transform: skew(0, 12deg);}
+			#back1 {--side:max(var(--rw), var(--rh)); --w:calc(var(--side) / 260); right:auto; bottom:auto; width:var(--side); height:var(--side); left:calc((var(--rw) - var(--side)) / 2); top:calc((var(--rh) - var(--side)) / 2); pointer-events:none;}
+			.man {position:absolute; left:0; top:0; width:calc(var(--w)*0.75); height:calc(var(--w)*0.75); margin:calc(var(--w)*-0.375); border-radius:50%; background:#ddd; will-change:transform; mix-blend-mode:overlay;}
+		</style>
+		<div class="bab x0  y0  w5  h1 xmap maxhide bt9 t6 fll"><div><h3 id="m-player-money"><span>$12500<sub>капитал</sub></span></h3></div></div>
+		<div class="btn x8  y0  w3  h1 xmap maxhide bt4 t4 flc" onclick="alJmap();"><div><h3><span>Журнал<sub>персонажа</sub></span></h3></div></div>
+		<div class="bab x0  y9  w2  h2 xmap maxhide bt7 t5 flc bbr" onclick="alBlackMarket();"><div><h3><span>Черный<sub>рынок</sub></span></h3></div></div>
+		<div class="btn x7  y10 w1  h1 xmap maxhide bt4 t6 flc" onclick="mmDay(-1);"><h4>◀</h4></div>
+		<div class="bab x8  y10 w2  h1 xmap maxhide bt6 t7 flc"><div><h3><span id="m-day"></span></h3></div></div>
+		<div class="btn x10 y10 w1  h1 xmap maxhide bt4 t6 flc" onclick="mmDay(1);"><h4>▶</h4></div>
+		<div class="xmap maxhide" id="map-grid"></div>
 
 		<!-- ===================== ТОЧКА ===================== -->
-		<div class="bab x0  y0  w5 h1 maxhide xshop c2 fll"><div><h3 id="p-name">Продуктовый</h3><h6 id="p-type">ларёк</h6></div></div>
-		<div class="bab x0  y1  w2 h1 maxhide xshop bt0 fll"><div><h3 id="p-cash"   >$5000</h3><h6>касса</h6></div></div>
-		<div class="bab x0  y2  w2 h1 maxhide xshop bt0 fll"><div><h3 id="p-stock">10 / 50</h3><h6>склад</h6></div></div>
-		<div class="bab x0  y3  w2 h1 maxhide xshop bt0 fll"><div><h3 id="p-sales"      >0</h3><h6>продажи</h6></div></div>
-		<div class="bab x0  y4  w2 h1 maxhide xshop bt0 fll"><div><h3 id="p-revenue"   >$0</h3><h6>выручка</h6></div></div>
-		<div class="btn x8  y0  w3 h1 maxhide xshop bt4 flc" onclick="mm('jshop');"><div><h6>Журнал</h6><h3>магазина</h3></div></div>
-		<div class="btn x0  y9  w2 h2 maxhide xshop bt4 flc" onclick="mm('map');"><h2>Карта</h2></div></div>
-		<div class="btn x2  y10 w3 h1 maxhide xshop bt1 flc" onclick="alSell();"><h2>Продать</h2></div>
-		<div class="btn x5  y10 w3 h1 maxhide xshop bt4 flc" onclick="alInvest();"><h2>Вложить</h2></div>
-		<div class="btn x8  y10 w3 h1 maxhide xshop bt4 flc" onclick="alWithdraw();"><h2>Изъять</h2></div>
-		<div class="bab x2  y1  w9 h9 maxhide xshop bt6 flc br2" id="shop-grid"  onclick="mm('ware');"><h6>...витрина...</h6></div>
+		<div class="bab x0  y0  w5  h1 xshop maxhide bt9 t5 fll"><div><h3 id="p-name">Продуктовый</h3><h6 id="p-type">ларёк</h6></div></div>
+		<div class="bab x0  y1  w2  h1 xshop maxhide bt6 t6 fll"><div><h3 id="p-cash"   >$5000</h3><h6>касса</h6></div></div>
+		<div class="bab x0  y2  w2  h1 xshop maxhide bt6 t7 fll"><div><h3 id="p-stock">10 / 50</h3><h6>склад</h6></div></div>
+		<div class="bab x0  y3  w2  h1 xshop maxhide bt6 t8 fll"><div><h3 id="p-sales"      >0</h3><h6>продажи</h6></div></div>
+		<div class="bab x0  y4  w2  h1 xshop maxhide bt6 t9 fll"><div><h3 id="p-revenue"   >$0</h3><h6>выручка</h6></div></div>
+		<div class="btn x8  y0  w3  h1 xshop maxhide bt4 t6 flc" onclick="alJshop();"><div><h3><span>Журнал<sub>магазина</sub></span></h3></div></div>
+		<div class="btn x0  y9  w2  h2 xshop maxhide bt4 t5 flc" onclick="alMap();"><h2>Карта</h2></div>
+		<div class="btn x2  y10 w3  h1 xshop maxhide bt1 t6 flc" onclick="alSell();"><h2>Продать</h2></div>
+		<div class="btn x5  y10 w3  h1 xshop maxhide bt4 t7 flc" onclick="alInvest();"><h2>Вложить</h2></div>
+		<div class="btn x8  y10 w3  h1 xshop maxhide bt4 t8 flc" onclick="alWithdraw();"><h2>Изъять</h2></div>
+		<div class="bab x2  y1  w9  h9 xshop maxhide bt6 t2 flc br2" id="shop-grid"  onclick="alWare();"><h6>...витрина...</h6></div>
 
 		<!-- ===================== ТОВАР ===================== -->
-		<div class="bab x0  y0  w5 h1 maxhide xware c2 fll"><div><h3 id="w-name">Хлеб</h3><h6 id="w-point">Продуктовый ларёк</h6></div></div>
-		<div class="bab x0  y1  w2 h1 maxhide xware bt0 fll"><div><h3 id="w-cost"  >$18</h3><h6>закупка</h6></div></div>
-		<div class="bab x0  y2  w2 h1 maxhide xware bt0 fll"><div><h3 id="w-sell"  >$30</h3><h6>продажа</h6></div></div>
-		<div class="bab x0  y3  w2 h1 maxhide xware bt0 fll"><div><h3 id="w-stock"  >10</h3><h6>остаток</h6></div></div>
-		<div class="bab x0  y4  w2 h1 maxhide xware bt0 fll"><div><h3 id="w-current">10</h3><h6>продажи</h6></div></div>
-		<div class="btn x5  y0  w3 h1 maxhide xware bt4 flc" onclick="alAd();"><h4>Реклама</h4></div>
-		<div class="btn x8  y0  w3 h1 maxhide xware bt4 flc" onclick="mm('jware');"><div><h6>Журнал</h6><h3>товара</h3></div></div>
-		<div class="btn x0  y9  w2 h2 maxhide xware bt4 flc" onclick="mm('shop');"><h2>Магазин</h2></div></div>
-		<div class="btn x2  y10 w3 h1 maxhide xware bt4 flc" onclick="alBuyOnce();"><h2>Купить</h2></div>
-		<div class="btn x5  y10 w3 h1 maxhide xware bt4 flc" onclick="alPeriodic();"><h2>Контракт</h2></div>
-		<div class="btn x8  y10 w3 h1 maxhide xware bt4 flc" onclick="alAutomation();"><h2>Авто</h2></div>
-		<div class="bab x2  y1  w9 h9 maxhide xware bt6 flc br2" id="ware-grid"><h6>...товар...</h6></div>
-
-
+		<div class="bab x0  y0  w5  h1 xware maxhide bt9 t5 fll"><div><h3 id="w-name">Хлеб</h3><h6 id="w-point">Продуктовый ларёк</h6></div></div>
+		<div class="bab x0  y1  w2  h1 xware maxhide bt6 t6 fll"><div><h3 id="w-cost"  >$18</h3><h6>закупка</h6></div></div>
+		<div class="bab x0  y2  w2  h1 xware maxhide bt6 t7 fll"><div><h3 id="w-sell"  >$30</h3><h6>продажа</h6></div></div>
+		<div class="bab x0  y3  w2  h1 xware maxhide bt6 t8 fll"><div><h3 id="w-stock"  >10</h3><h6>остаток</h6></div></div>
+		<div class="bab x0  y4  w2  h1 xware maxhide bt6 t9 fll"><div><h3 id="w-current">10</h3><h6>продажи</h6></div></div>
+		<div class="btn x5  y0  w3  h1 xware maxhide bt4 t5 flc" onclick="alAd();"><h4>Реклама</h4></div>
+		<div class="btn x8  y0  w3  h1 xware maxhide bt4 t6 flc" onclick="alJware();"><div><h3><span>Журнал<sub>товара</sub></span></h3></div></div>
+		<div class="btn x0  y9  w2  h2 xware maxhide bt4 t5 flc" onclick="alShop();"><h2>Мага<br>зин</h2></div>
+		<div class="btn x2  y10 w3  h1 xware maxhide bt4 t6 flc" onclick="alBuyOnce();"><h2>Купить</h2></div>
+		<div class="btn x5  y10 w3  h1 xware maxhide bt4 t7 flc" onclick="alPeriodic();"><h2>Контракт</h2></div>
+		<div class="btn x8  y10 w3  h1 xware maxhide bt4 t8 flc" onclick="alAutomation();"><h2>Авто</h2></div>
+		<div class="bab x2  y1  w9  h9 xware maxhide bt6 t2 flc br2" id="ware-grid"><h6>...товар...</h6></div>
 
 		<!-- ===================== ЖУРНАЛ ИГРОКА ===================== -->
-		<div class="bab x0  y0  w5 h1 maxhide xjmap bt0 fll"><div><h3>Журнал</h3><h6>игрока</h6></div></div>
-		<div class="btn x0  y9  w2 h2 maxhide xjmap bt4 flc" onclick="mm('map');"><h2>Карта</h2></div>
-		<div class="bab x2  y1  w9 h9 maxhide xjmap bt6 flc br2" id="map-jgrid"><h6>...Журнал игрока...</h6></div>
+		<div class="bab x0  y0  w5  h1 xjmap maxhide  bt9 t4 fll"><div><h3>Журнал</h3><h6>игрока</h6></div></div>
+		<div class="btn x0  y9  w2  h2 xjmap maxhide  bt4 t5 flc" onclick="alMap();"><h2>Карта</h2></div>
+		<div class="bab x2  y1  w9  h9 xjmap maxhide  bt6 t6 flc br2" id="map-jgrid"><h6>...Журнал игрока...</h6></div>
 
 		<!-- ===================== ЖУРНАЛ МАГАЗИНА ===================== -->
-		<div class="bab x0  y0  w5 h1 maxhide xjshop bt0 fll"><div><h3>Журнал</h3><h6>магазина</h6></div></div>
-		<div class="btn x0  y9  w2 h2 maxhide xjshop bt4 flc" onclick="mm('shop');"><h2>Магазин</h2></div>
-		<div class="bab x2  y1  w9 h9 maxhide xjshop bt6 flc br2" id="shop-jgrid"><h6>...Журнал магазина...</h6></div>
+		<div class="bab x0  y0  w5  h1 xjshop maxhide bt9 t4 fll"><div><h3>Журнал</h3><h6>магазина</h6></div></div>
+		<div class="btn x0  y9  w2  h2 xjshop maxhide bt4 t5 flc" onclick="alShop();"><h2>Мага<br>зин</h2></div>
+		<div class="bab x2  y1  w9  h9 xjshop maxhide bt6 t6 flc br2" id="shop-jgrid"><h6>...Журнал магазина...</h6></div>
 
 		<!-- ===================== ЖУРНАЛ ТОВАРА ===================== -->
-		<div class="bab x0  y0  w5 h1 maxhide xjware bt0 fll"><div><h3>Журнал</h3><h6>товара</h6></div></div>
-		<div class="btn x0  y9  w2 h2 maxhide xjware bt4 flc" onclick="mm('ware');"><h2>Товар</h2></div>
-		<div class="bab x2  y1  w9 h9 maxhide xjware bt6 flc br2" id="ware-jgrid"><h6>...Журнал товара...</h6></div>
+		<div class="bab x0  y0  w5  h1 xjware maxhide bt9 t4 fll"><div><h3>Журнал</h3><h6>товара</h6></div></div>
+		<div class="btn x0  y9  w2  h2 xjware maxhide bt4 t5 flc" onclick="alWare();"><h2>Товар</h2></div>
+		<div class="bab x2  y1  w9  h9 xjware maxhide bt6 t6 flc br2" id="ware-jgrid"><h6>...Журнал товара...</h6></div>
 
+		<!-- ===================== модалка Ошибка ===================== -->
 		<div id="modalalert" class="modalback maxhide bt9">
 			<div class="mod3bla qy30 eh34 flc">
-				<div class="ey0 mod3tla"><h2>Внимание!</h2></div>
+				<div class="ey0 mod3tla flc"><h2>Внимание!</h2></div>
 				<div class="ey0 mod3bca hov" onclick="mx();"></div>
 				<div class="ey0 mod3bxa hov" onclick="mx();"></div>
 				<div class="bfl bab	w40 eh8 bt0 flc pen"></div>
 				<div class="bfl w14 eh6 flc"><h4  id="modalalertmess" style="white-space:break-spaces;text-align: center;"></h4></div>
-				<div class="bfl bab	w14 eh12 bt0 flc">
-					<div class="bfl btn	w3 h1 bt1 flc" onclick="mx();"><h4>OK</h4></div>
-				</div>
+				<div class="bfl bab	w14 eh12 bt0 flc"><div class="bfl btn w3 h1 bt1 flc" onclick="mx();"><h4>OK</h4></div></div>
 			</div>
 		</div>
 
+		<!-- ===================== модалка ОК ===================== -->
 		<div id="modalok" class="modalback maxhide bt9">
 			<div class="bt7 t5 y3 h5 mblur" style="left:0; width: var(--rw); position: absolute; border-top: solid 1px  var(--c2); border-bottom: solid 1px  var(--c2); background: repeating-linear-gradient(hsla(0,0%,0%,.8), hsla(0,0%,3%,.8) calc(.4*var(--q)), hsla(0,0%,0%,.8) calc(.8*var(--q)));">
-				<div class="bab	   ey0   eh7 bt5" style="left:0; width: var(--rw); position: absolute; border-bottom: solid  var(--c2) 1px;"><h2>Уведомление</h2></div>
-				<div class="bab	x1  ey10  w16 h1"></div>
+				<div class="bab	    ey0  eh7 bt5" style="left:0; width: var(--rw); position: absolute; border-bottom: solid  var(--c2) 1px;"><h2>Уведомление</h2></div>
+				<div class="bab	x1  ey10 w16 h1"></div>
 				<div class="bab	x1  ey19 w16 eh17 bt0 dragscroll nochilddrag flc flexhorizont"><h4 id="modalokmess"></h4></div>
 				<div class="btn	x7  ey37 w4 h1 bt5 flc" id="modalalOKBT" onclick=""><h4>ОК</h4></div>
 			</div>
 		</div>
 
+		<!-- ===================== модалка Дубликат ===================== -->
+		<div id="modaldublicate" class="modalback maxhide bt9">
+			<div class="mod3bla qy30 eh34 flc">
+				<div class="ey0 mod3tla flc"><h2>Внимание!</h2></div>
+				<div class="ey0 mod3bca hov" onclick="location.reload();"></div>
+				<div class="ey0 mod3bxa hov" onclick="location.reload();"></div>
+				<div class="bfl bab	w40 eh8 bt0 flc pen"></div>
+				<div class="bfl w14 eh6 flc"><h4 style="white-space:break-spaces; text-align:center;">Другая копия игры была запущена в этом браузере.</h4></div>
+				<div class="bfl bab	w14 eh12 bt0 flc"><div class="bfl btn w3 h1 bt1 flc" onclick="location.reload();"><h4>Перезагрузить</h4></div></div>
+			</div>
+		</div>
 
 	</div>
 
 </div>
 
 <script src="/lib/dragscrollnew.js"></script>
-<script src="/lib/uitips.js"></script>
 
 <script>
-document.oncontextmenu=cmenu; function cmenu(){return false;}
-var touchDevice=(window.ontouchstart!==undefined);
-var s='';
-let connectDT=nd();
+const touchDevice=(window.ontouchstart!==undefined);
+const datashoptype=[{name:"err"},{name:"ларёк"},{name:"лавка"},{name:"магазин"},{name: "гильдия"},];
+const datashop=[
+/*0 */{ name: "err"           , type: 0 , price: 0      , slimit: 0  , x: 0 , y: 0 , ware: []                            },
+/*1 */{ name: "Пекарня"       , type: 1 , price: 1000   , slimit: 10 , x: 6 , y: 1 , ware: [1,2,3]                       },
+/*2 */{ name: "Ювелирный"     , type: 3 , price: 30000  , slimit: 80 , x: 4 , y: 2 , ware: [4,5,6,7,8,9,10]              },
+/*3 */{ name: "Оружейный"     , type: 3 , price: 20000  , slimit: 80 , x: 8 , y: 3 , ware: [11,12,13,14,15,16,17]        },
+/*4 */{ name: "Кондитерская"  , type: 1 , price: 2000   , slimit: 15 , x: 1 , y: 3 , ware: [18,19,20]                    },
+/*5 */{ name: "Торговая"      , type: 4 , price: 100000 , slimit: 99 , x: 5 , y: 4 , ware: [48,49,50,51,52,53,54,55,56]  },
+/*6 */{ name: "Мясной"        , type: 1 , price: 3000   , slimit: 20 , x: 9 , y: 5 , ware: [21,22,23]                    },
+/*7 */{ name: "Нарядная"      , type: 2 , price: 12000  , slimit: 60 , x: 3 , y: 5 , ware: [24,25,26,27,28]              },
+/*8 */{ name: "Парфюмерная"   , type: 2 , price: 11000  , slimit: 50 , x: 7 , y: 6 , ware: [29,30,31,32,33]              },
+/*9 */{ name: "Цветочный"     , type: 1 , price: 4000   , slimit: 25 , x: 0 , y: 6 , ware: [34,35,36]                    },
+/*10*/{ name: "Книжная"       , type: 2 , price: 10000  , slimit: 40 , x: 4 , y: 7 , ware: [37,38,39,40,41]              },
+/*11*/{ name: "Пивной"        , type: 1 , price: 5000   , slimit: 30 , x: 8 , y: 8 , ware: [42,43,44]                    },
+/*12*/{ name: "Хозяйственный" , type: 1 , price: 6000   , slimit: 35 , x: 2 , y: 8 , ware: [45,46,47]                    },
+];
+var dataware=[
+/*0 */{ name: "err"        , cost: 0    , sell: 0    , demand: 0   },
+/*1 */{ name: "Хлеб"       , cost: 18   , sell: 30   , demand: 10  },
+/*2 */{ name: "Булочки"    , cost: 12   , sell: 22   , demand: 8   },
+/*3 */{ name: "Пироги"     , cost: 40   , sell: 70   , demand: 6   },
+/*4 */{ name: "Кольца"     , cost: 800  , sell: 1400 , demand: 3   },
+/*5 */{ name: "Ожерелья"   , cost: 1200 , sell: 2000 , demand: 2   },
+/*6 */{ name: "Серьги"     , cost: 600  , sell: 1000 , demand: 3   },
+/*7 */{ name: "Браслеты"   , cost: 700  , sell: 1200 , demand: 3   },
+/*8 */{ name: "Диадемы"    , cost: 2000 , sell: 3500 , demand: 1   },
+/*9 */{ name: "Камни"      , cost: 500  , sell: 900  , demand: 4   },
+/*10*/{ name: "Жемчуг"     , cost: 900  , sell: 1600 , demand: 2   },
+/*11*/{ name: "Мечи"       , cost: 300  , sell: 550  , demand: 4   },
+/*12*/{ name: "Кинжалы"    , cost: 150  , sell: 280  , demand: 5   },
+/*13*/{ name: "Топоры"     , cost: 250  , sell: 450  , demand: 4   },
+/*14*/{ name: "Копья"      , cost: 200  , sell: 360  , demand: 4   },
+/*15*/{ name: "Луки"       , cost: 220  , sell: 400  , demand: 4   },
+/*16*/{ name: "Арбалеты"   , cost: 350  , sell: 620  , demand: 3   },
+/*17*/{ name: "Ножны"      , cost: 60   , sell: 110  , demand: 6   },
+/*18*/{ name: "Конфеты"    , cost: 5    , sell: 12   , demand: 15  },
+/*19*/{ name: "Пирожные"   , cost: 15   , sell: 28   , demand: 10  },
+/*20*/{ name: "Мармелад"   , cost: 8    , sell: 16   , demand: 12  },
+/*21*/{ name: "Колбасы"    , cost: 25   , sell: 45   , demand: 8   },
+/*22*/{ name: "Окорока"    , cost: 50   , sell: 90   , demand: 5   },
+/*23*/{ name: "Дичь"       , cost: 70   , sell: 130  , demand: 3   },
+/*24*/{ name: "Платья"     , cost: 180  , sell: 320  , demand: 4   },
+/*25*/{ name: "Корсеты"    , cost: 120  , sell: 220  , demand: 4   },
+/*26*/{ name: "Плащи"      , cost: 150  , sell: 280  , demand: 4   },
+/*27*/{ name: "Бельё"      , cost: 90   , sell: 170  , demand: 5   },
+/*28*/{ name: "Чулки"      , cost: 40   , sell: 80   , demand: 6   },
+/*29*/{ name: "Духи"       , cost: 150  , sell: 280  , demand: 4   },
+/*30*/{ name: "Помада"     , cost: 60   , sell: 110  , demand: 5   },
+/*31*/{ name: "Румяна"     , cost: 40   , sell: 75   , demand: 5   },
+/*32*/{ name: "Масла"      , cost: 80   , sell: 150  , demand: 4   },
+/*33*/{ name: "Пудра"      , cost: 50   , sell: 95   , demand: 5   },
+/*34*/{ name: "Розы"       , cost: 20   , sell: 40   , demand: 8   },
+/*35*/{ name: "Лилии"      , cost: 25   , sell: 50   , demand: 7   },
+/*36*/{ name: "Венки"      , cost: 60   , sell: 110  , demand: 4   },
+/*37*/{ name: "Книги"      , cost: 120  , sell: 220  , demand: 4   },
+/*38*/{ name: "Свитки"     , cost: 80   , sell: 150  , demand: 4   },
+/*39*/{ name: "Гримуары"   , cost: 300  , sell: 550  , demand: 2   },
+/*40*/{ name: "Карты"      , cost: 100  , sell: 180  , demand: 3   },
+/*41*/{ name: "Чернила"    , cost: 30   , sell: 60   , demand: 6   },
+/*42*/{ name: "Эль"        , cost: 15   , sell: 30   , demand: 10  },
+/*43*/{ name: "Пиво"       , cost: 12   , sell: 24   , demand: 10  },
+/*44*/{ name: "Брага"      , cost: 10   , sell: 20   , demand: 8   },
+/*45*/{ name: "Свечи"      , cost: 10   , sell: 20   , demand: 10  },
+/*46*/{ name: "Мыло"       , cost: 8    , sell: 16   , demand: 10  },
+/*47*/{ name: "Верёвки"    , cost: 6    , sell: 12   , demand: 12  },
+/*48*/{ name: "Короны"     , cost: 5000 , sell: 9000 , demand: 1   },
+/*49*/{ name: "Скипетры"   , cost: 3500 , sell: 6000 , demand: 1   },
+/*50*/{ name: "Перстни"    , cost: 1500 , sell: 2600 , demand: 2   },
+/*51*/{ name: "Меха"       , cost: 800  , sell: 1400 , demand: 3   },
+/*52*/{ name: "Шёлк"       , cost: 600  , sell: 1100 , demand: 3   },
+/*53*/{ name: "Самоцветы"  , cost: 1200 , sell: 2200 , demand: 2   },
+/*54*/{ name: "Благовония" , cost: 200  , sell: 380  , demand: 4   },
+/*55*/{ name: "Реликвии"   , cost: 2500 , sell: 4500 , demand: 1   },
+/*56*/{ name: "Картины"    , cost: 1000 , sell: 1800 , demand: 2   },
+];
+
+
+//------------------------------------------------- инициализация ------------------------------------------------------------------------
+
+//время
+class Tickstore{
+	constructor(){this.tick=0;this.load();}
+	load(){this.tick=(typeof ls.TICK==='number'&&ls.TICK>=0)?ls.TICK:0;if(this.tick!==ls.TICK)this.save();}
+	save(){ls.TICK=this.tick;}
+	inc(){this.tick++;this.save();return this.tick;}
+	set(t){this.tick=t;this.save();return t;}
+}
+var TIME=new Tickstore();
+
+//журнал
+class Jrnstore{
+	constructor(){this.items=[];this.load();if(this.items.length===0){this.items=[{tick:0,op:1,shop:-1,ware:-1,qty:0,sum:12500}];this.save();}}
+	load(){this.items=Array.isArray(ls.JRN)?ls.JRN:[];}
+	save(){ls.JRN=this.items;}
+	add(tick,op,shop,ware,qty,sum){this.items.push({tick:tick,op:op,shop:shop,ware:ware,qty:qty,sum:sum});this.save();}
+	cut(tick){this.items=this.items.filter(function(e){return e.tick<=tick;});this.save();}
+}
+var JRN=new Jrnstore();
+
+//правила закупок
+class Warestore{
+	constructor(){this.items=[];this.load();if(!Array.isArray(ls.WARE)){for(var i=0;i<dataware.length;i++){this.items[i]={periodic:{on:false,qty:0,days:0,left:0},auto:{on:false,space:0,cash:0,qty:0}};}this.save();}}
+	load(){this.items=Array.isArray(ls.WARE)?ls.WARE:[];}
+	save(){ls.WARE=this.items;}
+}
+var WRE=new Warestore();
+
+
 
 //------------------------------------------------- Обновление данных шапки и кабинета ------------------------------------------------------------------------
 
 function clearForAlign(a){
 	qAll(".bkimg").forEach(function(el){el.classList.add("minhide");});
 	document.activeElement.blur();
-	bindTooltips();
+	rfrUSERdataview();
 }
 
 function rfrUSERdataview(){
 
 };
 
-//------------------------------------------- И Н И Ц И А Л И З А Ц И Я ----------------------------------------
+//------------------------------------------- КАРТА ----------------------------------------
 
-function FinalInit(){
-	localStorage.setItem('now',Date.now());
-	window.onstorage=event=>{ if(event.key!='now') return; totaldublicate();};
-	//-------- генерация HTML
-	rfrUSERdataview();
-	mr('rmain');
-	mr('bmain');
-	setTimeout(()=>{
-		sr('rmain');
-		sr('bmain');
-		TASKWAIT=true;
-		//setTimeout(() => { restartBattle(); }, 2000);
-	}, 500);
+function alMap(){
+	clearForAlign('map');
+	mr('back1');
+	rfrMap();
+	mm('map');
 }
 
-function FinalReturn(){
-	ml('rmain');
-	ml('bmain');
+function rfrMap(){
+	s='';
+	for(let i=1;i<datashop.length;i++){
+		let ds=datashop[i];
+		s+='<div class="btn x'+ds.x+' y'+ds.y+' w3 eh10 xmap maxhide '+(ds.price>=20000?'bt3':'bt8')+' t'+(5+(i%4))+' hov fll skhall" onclick="alShop('+i+');">';
+		s+='<div class="bab ex0 ey0 w3 eh3 btw"><div><h6 class="flbw"><span>$'+ds.price+'</span><span>'+ds.slimit+'</span></h6></div></div>';
+		s+='<div class="bab ex0 ey3 w3 eh7 fll"><h4><span>'+ds.name+'<sub>'+datashoptype[ds.type].name+'</sub></span></h4></div>';
+		s+='</div>';
+	}
+	byId('map-grid').innerHTML=s;
 }
 
-FinalInit();
+//------------------------------------------- ТОЧКА ----------------------------------------
 
-function alJournalPlayer(){
+var currshop=0;
+
+function alShop(i){
+	if(i) currshop=i;
+	clearForAlign('shop');
+	mr('back2');
+	rfrShop();
+	mm('shop');
+}
+
+function rfrShop(){
+	console.log('currshop',currshop);
+	let ds=datashop[currshop];
+	byId('p-name').innerHTML=ds.name;
+	byId('p-type').innerHTML=datashoptype[ds.type].name;
+	byId('p-cash').innerHTML='$'+ds.price;
+	byId('p-stock').innerHTML='0 / '+ds.slimit;
+}
+
+//------------------------------------------- ТОВАР ----------------------------------------
+
+function alWare(){
+	clearForAlign('ware');
+	mr('back3');
+	//rfrGhost();
+	mm('ware');
+}
+
+//------------------------------------------- ЖУРНАЛЫ ----------------------------------------
+
+function alJmap(){
+	clearForAlign('jmap');
+	mr('back4');
+	//rfrGhost();
 	mm('jmap');
 }
 
-function alJournalShop(){
+function alJshop(){
+	clearForAlign('jshop');
+	mr('back5');
+	//rfrGhost();
 	mm('jshop');
 }
 
-function alJournalWare(){
+function alJware(){
+	clearForAlign('jware');
+	mr('back6');
+	//rfrGhost();
 	mm('jware');
 }
 
@@ -618,10 +823,54 @@ function alBlackMarket(){
 	ma('Чёрный рынок');
 }
 
-mm('map');
 
 
 
+
+//------------------------------------------- АНИМАЦИЯ И ТИКИ ----------------------------------------
+
+var TICK_LENGTH_MS=200;
+var lastTime=performance.now();
+var accumulated=0;
+
+function rfrTime(){
+	var t=tick2time(TIME.tick);
+	byId('m-day').innerHTML=t.day+' день'+'<sub>'+pad(t.h,2)+':'+pad(t.m,2)+'</sub>';
+}
+
+function updateGame(){
+	TIME.inc();
+	rfrTime();
+}
+
+function updateAnimations(dt){
+	if(byId('back1').classList.contains('minhide')) return;
+	residents.update(dt);
+}
+
+function animate(){
+	var now=performance.now();
+	var delta=now-lastTime;
+	lastTime=now;
+	accumulated+=delta;
+	while(accumulated>=TICK_LENGTH_MS){
+		updateGame();
+		accumulated-=TICK_LENGTH_MS;
+	}
+	updateAnimations(Math.min(delta,100)/1000);
+	requestAnimationFrame(animate);
+}
+
+
+//------------------------------------------- ИНИЦИАЛИЗАЦИЯ ----------------------------------------
+
+interfaceresize();
+localStorage.setItem('nowtt',Date.now()); window.onstorage=event=>{ if(event.key!='nowtt') return; mo('modaldublicate');};
+mr('rmain'); mr('bmain'); setTimeout(()=>{ sr('rmain'); sr('bmain');}, 500);
+var residents=new Residents();
+rfrTime();
+requestAnimationFrame(animate);
+alMap();
 
 
 </script>
