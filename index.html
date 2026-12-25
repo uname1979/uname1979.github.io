@@ -445,13 +445,14 @@ class Residents{
 	<div id="bmain" class="maxhide minhide t5">
 		<div id="back1" class="bkimg" style="background-image: url('/img/bg/10.webp');"></div>
 		<div id="back2" class="bkimg" style="background-image: url('/img/bg/11.webp');"></div>
-		<div id="back3" class="bkimg" style="background-image: url('/img/bg/12.webp');"></div>
-		<div id="back4" class="bkimg" style="background-image: url('/img/bg/13.webp');"></div>
+		<div id="back3" class="bkimg" style="background-image: url('/img/bg/15.webp');"></div>
+		<div id="back4" class="bkimg" style="background-image: url('/img/bg/15.webp');"></div>
 		<div id="back5" class="bkimg" style="background-image: url('/img/bg/15.webp');"></div>
 		<div id="back6" class="bkimg" style="background-image: url('/img/bg/15.webp');"></div>
 	</div>
 
 	<div id="rmain" class="maxhide minhide t5">
+
 
 		<!-- ===================== КАРТА ===================== 
 			bdgrt value="100"
@@ -470,32 +471,36 @@ class Residents{
 		<div class="bab xmap maxhide t7" id="map-grid"></div>
 
 		<!-- ===================== ТОЧКА ===================== -->
-		<div class="bab x0  y0  w5  h1 xshop maxhide bt9 t5 fll"><div><h3 id="p-name">Продуктовый</h3><h6 id="p-type">ларёк</h6></div></div>
-		<div class="bab x0  y1  w2  h1 xshop maxhide bt6 t6 fll"><div><h3 id="p-cash"   >$5000</h3><h6>касса</h6></div></div>
-		<div class="bab x0  y2  w2  h1 xshop maxhide bt6 t7 fll"><div><h3 id="p-stock">10 / 50</h3><h6>склад</h6></div></div>
-		<div class="bab x0  y3  w2  h1 xshop maxhide bt6 t8 fll"><div><h3 id="p-sales"      >0</h3><h6>продажи</h6></div></div>
-		<div class="bab x0  y4  w2  h1 xshop maxhide bt6 t9 fll"><div><h3 id="p-revenue"   >$0</h3><h6>выручка</h6></div></div>
+		<div class="bab x0  y0  w5  h1 xshop maxhide bt9 t5 fll"><div><h3 id="p-name"><span>Продуктовый<sub>ларёк</sub></span></h3></div></div>
+		<div class="bab x0  y1  w2  h1 xshop maxhide bt6 t6 fll"><div><h3 id="p-cash"><span>$5000<sub>касса</sub></span></h3></div></div>
+		<div class="bab x0  y2  w2  h1 xshop maxhide bt6 t7 fll"><div><h3 id="p-stock"><span>10 / 50<sub>склад</sub></span></h3></div></div>
+		<div class="bab x0  y3  w2  h1 xshop maxhide bt6 t8 fll"><div><h3 id="p-sales"><span>0<sub>продажи</sub></span></h3></div></div>
+		<div class="bab x0  y4  w2  h1 xshop maxhide bt6 t9 fll"><div><h3 id="p-revenue"><span>$0<sub>выручка</sub></span></h3></div></div>
 		<div class="btn x8  y0  w3  h1 xshop maxhide bt4 t6 flc" onclick="alJshop();"><div><h3><span>Журнал<sub>магазина</sub></span></h3></div></div>
 		<div class="btn x0  y9  w2  h2 xshop maxhide bt4 t5 flc" onclick="alMap();"><h2>Карта</h2></div>
-		<div class="btn x4 y10  w5 h1 xshop maxhide bt2 t6 flc" id="btn-buy" onclick="alBuy();"><h2>Купить</h2></div>
-		<div class="btn x2 y10  w3 h1 xshop maxhide bt1 t6 flc" id="btn-sell" onclick="alSell();"><h2>Продать</h2></div>
-		<div class="btn x5 y10  w3 h1 xshop maxhide bt4 t7 flc" id="btn-invest" onclick="alInvest();"><h2>Вложить</h2></div>
-		<div class="btn x8 y10  w3 h1 xshop maxhide bt4 t8 flc" id="btn-withdraw" onclick="alWithdraw();"><h2>Изъять</h2></div>
+		<div class="bab x2 y10  w9  h1 xshop maxhide bt7 t6 flc bbr" id="btn-nuby"><h2>Недостаточно стредств</h2></div>
+		<div class="btn x4 y10  w5  h1 xshop maxhide bt2 t6 flc" id="btn-buy" onclick="alBuy();"><h2>Купить</h2></div>
+		<div class="btn x2 y10  w3  h1 xshop maxhide bt1 t6 flc" id="btn-sell" onclick="alSell();"><h2>Продать</h2></div>
+		<div class="btn x5 y10  w3  h1 xshop maxhide bt4 t7 flc" id="btn-invest" onclick="alInvest();"><h2>Вложить</h2></div>
+		<div class="btn x8 y10  w3  h1 xshop maxhide bt4 t8 flc" id="btn-withdraw" onclick="alWithdraw();"><h2>Изъять</h2></div>
 		<div class="bab xshop maxhide t7" id="shop-grid"></div>
 
 		<!-- ===================== ТОВАР ===================== -->
-		<div class="bab x0  y0  w5  h1 xware maxhide bt9 t5 fll"><div><h3 id="w-name">Хлеб</h3><h6 id="w-point">Продуктовый ларёк</h6></div></div>
-		<div class="bab x0  y1  w2  h1 xware maxhide bt6 t6 fll"><div><h3 id="w-cost"  >$18</h3><h6>закупка</h6></div></div>
-		<div class="bab x0  y2  w2  h1 xware maxhide bt6 t7 fll"><div><h3 id="w-sell"  >$30</h3><h6>продажа</h6></div></div>
-		<div class="bab x0  y3  w2  h1 xware maxhide bt6 t8 fll"><div><h3 id="w-stock"  >10</h3><h6>остаток</h6></div></div>
-		<div class="bab x0  y4  w2  h1 xware maxhide bt6 t9 fll"><div><h3 id="w-current">10</h3><h6>продажи</h6></div></div>
-		<div class="btn x5  y0  w3  h1 xware maxhide bt4 t5 flc" onclick="alAd();"><h4>Реклама</h4></div>
+		<div class="bab x0  y0  w5  h1 xware maxhide bt9 t5 fll"><div><h3 id="w-name"><span>Хлеб<sub>Продуктовый ларёк</sub></h3></div></div>
+		<div class="bab x2  y2  w7  h7 xware maxhide bt9 t2 flc br2" id="ware-grid"></div>
+		<div class="btn x8  y3  w3  h1 xware maxhide bt4 t7 fll" id="btn-periodic" onclick="alPeriodic();"><h3>[К]онтракт</h2></div>
+		<div class="btn x8  y4  w3  h1 xware maxhide bt4 t8 fll" id="btn-auto" onclick="alAutomation();"><h3>[А]вто</h2></div>
+		<div class="bab x2  y2  w3  h1 xware maxhide bt0 t6 fll"><div><h3 id="w-cost"><span>$12500<sub>цена закупки</sub></span></h3></div></div>
+		<div class="bab x2  y3  w3  h1 xware maxhide bt0 t7 fll"><div><h3 id="w-sell"><span>$30<sub>цена продажа</sub></span></h3></div></div>
+		<div class="bab x2  y4  w3  h1 xware maxhide bt0 t8 fll"><div><h3 id="w-stock"><span>10<sub>на складе</sub></span></h3></div></div>
+		<div class="bab x2  y5  w3  h1 xware maxhide bt0 t9 fll"><div><h3 id="w-current"><span>10<sub>спрос</sub></span></h3></div></div>
 		<div class="btn x8  y0  w3  h1 xware maxhide bt4 t6 flc" onclick="alJware();"><div><h3><span>Журнал<sub>товара</sub></span></h3></div></div>
 		<div class="btn x0  y9  w2  h2 xware maxhide bt4 t5 flc" onclick="alShop();"><h2>Мага<br>зин</h2></div>
-		<div class="btn x2  y10 w3  h1 xware maxhide bt4 t6 flc" onclick="alBuyOnce();"><h2>Купить</h2></div>
-		<div class="btn x5  y10 w3  h1 xware maxhide bt4 t7 flc" onclick="alPeriodic();"><h2>Контракт</h2></div>
-		<div class="btn x8  y10 w3  h1 xware maxhide bt4 t8 flc" onclick="alAutomation();"><h2>Авто</h2></div>
-		<div class="bab x2  y1  w9  h9 xware maxhide bt6 t2 flc br2" id="ware-grid"><h6>...товар...</h6></div>
+		<div class="btn x5  y10 w3  h1 xware maxhide bt4 t5 flc" onclick="alAd();"><h2>Реклама</h2></div>
+		<div class="btn x8  y10 w3  h1 xware maxhide bt4 t6 flc" onclick="alBuyOnce();"><h2>Купить</h2></div>
+		
+
+
 
 		<!-- ===================== ЖУРНАЛ ИГРОКА ===================== -->
 		<div class="bab x0  y0  w5  h1 xjmap maxhide  bt9 t4 fll"><div><h3>Журнал</h3><h6>игрока</h6></div></div>
@@ -511,6 +516,140 @@ class Residents{
 		<div class="bab x0  y0  w5  h1 xjware maxhide bt9 t4 fll"><div><h3>Журнал</h3><h6>товара</h6></div></div>
 		<div class="btn x0  y9  w2  h2 xjware maxhide bt4 t5 flc" onclick="alWare();"><h2>Товар</h2></div>
 		<div class="bab x2  y1  w9  h9 xjware maxhide bt6 t6 flc br2" id="ware-jgrid"><h6>...Журнал товара...</h6></div>
+
+		<div id="notifications-container" class="footer	bax x8 qy9 ew28 eh90 bt0"></div>
+
+		<!-- ===================== модалка Покупка точки ===================== -->
+		<div id="modalbuy" class="modalback maxhide bt9">
+			<div class="mod3bl qy30 eh34 flc">
+				<div class="ey0 mod3tl flc"><h2>Купить точку</h2></div>
+				<div class="ey0 mod3bc hov" onclick="mc();"></div>
+				<div class="ey0 mod3bx hov" onclick="mc();"></div>
+				<div class="bfl w14 eh6 flc"><h4 id="modalbuy-name">—</h4></div>
+				<div class="bfl w14 eh6 flc"><h4>Цена: <span id="modalbuy-price">—</span></h4></div>
+				<div class="bfl w14 eh6 flc"><h4>В кассу: <span id="modalbuy-cash">—</span></h4></div>
+				<div class="bfl bab w14 eh12 bt0 flc">
+					<div class="bfl btn w3 h1 bt6 flc" onclick="mc();"><h4>Отмена</h4></div>
+					<div class="bfl btn w3 h1 bt5 flc" onclick="btnBuy();"><h4>Купить</h4></div>
+				</div>
+			</div>
+		</div>
+
+		<!-- ===================== модалка Продажа точки ===================== -->
+		<div id="modalsell" class="modalback maxhide bt9">
+			<div class="mod3bl qy30 eh34 flc">
+				<div class="ey0 mod3tl flc"><h2>Продать точку</h2></div>
+				<div class="ey0 mod3bc hov" onclick="mc();"></div>
+				<div class="ey0 mod3bx hov" onclick="mc();"></div>
+				<div class="bfl w14 eh6 flc"><h4 id="modalsell-name">—</h4></div>
+				<div class="bfl w14 eh6 flc"><h4>Получите: <span id="modalsell-sum">—</span></h4></div>
+				<div class="bfl bab w14 eh12 bt0 flc">
+					<div class="bfl btn w3 h1 bt6 flc" onclick="mc();"><h4>Отмена</h4></div>
+					<div class="bfl btn w3 h1 bt1 flc" onclick="btnSell();"><h4>Продать</h4></div>
+				</div>
+			</div>
+		</div>
+
+		<!-- ===================== модалка Вложение ===================== -->
+		<div id="modalinvest" class="modalback maxhide bt9">
+			<div class="mod3bl qy30 eh34 flc">
+				<div class="ey0 mod3tl flc"><h2>Вложить в кассу</h2></div>
+				<div class="ey0 mod3bc hov" onclick="mc();"></div>
+				<div class="ey0 mod3bx hov" onclick="mc();"></div>
+				<div class="bfl w14 eh6 flc"><h4>Сумма:</h4></div>
+				<div id="invest-stepper" class="bfl w14 eh8 flc"></div>
+				<div class="bfl bab w14 eh12 bt0 flc">
+					<div class="bfl btn w3 h1 bt6 flc" onclick="mc();"><h4>Отмена</h4></div>
+					<div class="bfl btn w3 h1 bt5 flc" onclick="btnInvest();"><h4>Вложить</h4></div>
+				</div>
+			</div>
+		</div>
+
+		<!-- ===================== модалка Изъятие ===================== -->
+		<div id="modalwithdraw" class="modalback maxhide bt9">
+			<div class="mod3bl qy30 eh34 flc">
+				<div class="ey0 mod3tl flc"><h2>Изъять из кассы</h2></div>
+				<div class="ey0 mod3bc hov" onclick="mc();"></div>
+				<div class="ey0 mod3bx hov" onclick="mc();"></div>
+				<div class="bfl w14 eh6 flc"><h4>Сумма:</h4></div>
+				<div id="withdraw-stepper" class="bfl w14 eh8 flc"></div>
+				<div class="bfl bab w14 eh12 bt0 flc">
+					<div class="bfl btn w3 h1 bt6 flc" onclick="mc();"><h4>Отмена</h4></div>
+					<div class="bfl btn w3 h1 bt5 flc" onclick="btnWithdraw();"><h4>Изъять</h4></div>
+				</div>
+			</div>
+		</div>
+
+		<!-- ===================== Разовая закупка ===================== -->
+		<div id="modalbuyonce" class="modalback maxhide bt9">
+			<div class="mod3bl qy30 eh34 flc">
+				<div class="ey0 mod3tl flc"><h2>Разовая закупка</h2></div>
+				<div class="ey0 mod3bc hov" onclick="mc();"></div>
+				<div class="ey0 mod3bx hov" onclick="mc();"></div>
+				<div class="bfl w14 eh6 flc"><h4 id="buyonce-name">—</h4></div>
+				<div class="bfl w14 eh6 flc"><h4>Количество:</h4></div>
+				<div id="buyonce-stepper" class="bfl w14 eh8 flc"></div>
+				<div class="bfl w14 eh6 flc"><h4>Сумма: <span id="buyonce-sum">$0</span></h4></div>
+				<div class="bfl bab w14 eh12 bt0 flc">
+					<div class="bfl btn w3 h1 bt6 flc" onclick="mc();"><h4>Отмена</h4></div>
+					<div class="bfl btn w3 h1 bt5 flc" onclick="btnBuyOnce();"><h4>Закупить</h4></div>
+				</div>
+			</div>
+		</div>
+
+		<!-- ===================== Периодические закупки ===================== -->
+		<div id="modalperiodic" class="modalback maxhide bt9">
+			<div class="mod3bl qy30 eh44 flc">
+				<div class="ey0 mod3tl flc"><h2>Контракт</h2></div>
+				<div class="ey0 mod3bc hov" onclick="mc();"></div>
+				<div class="ey0 mod3bx hov" onclick="mc();"></div>
+				<div class="bfl w14 eh6 flc"><h4 id="periodic-name">—</h4></div>
+				<div class="bfl w14 eh6 flc"><h4>Кол-во в день:</h4></div>
+				<div id="periodic-qty-stepper" class="bfl w14 eh8 flc"></div>
+				<div class="bfl w14 eh6 flc"><h4>Максимум дней:</h4></div>
+				<div id="periodic-days-stepper" class="bfl w14 eh8 flc"></div>
+				<div class="bfl bab w14 eh12 bt0 flc">
+					<div class="bfl btn w3 h1 bt6 flc" onclick="btnPeriodicOff();"><h4>Выключить</h4></div>
+					<div class="bfl btn w3 h1 bt5 flc" onclick="btnPeriodicSave();"><h4>Сохранить</h4></div>
+				</div>
+			</div>
+		</div>
+
+		<!-- ===================== Автоматизация ===================== -->
+		<div id="modalautomation" class="modalback maxhide bt9">
+			<div class="mod3bl qy30 eh54 flc">
+				<div class="ey0 mod3tl flc"><h2>Автоматизация</h2></div>
+				<div class="ey0 mod3bc hov" onclick="mc();"></div>
+				<div class="ey0 mod3bx hov" onclick="mc();"></div>
+				<div class="bfl w14 eh6 flc"><h4 id="automation-name">—</h4></div>
+				<div class="bfl w14 eh6 flc"><h4>Свободное место ≥ :</h4></div>
+				<div id="auto-space-stepper" class="bfl w14 eh8 flc"></div>
+				<div class="bfl w14 eh6 flc"><h4>Деньги в кассе ≥ :</h4></div>
+				<div id="auto-cash-stepper" class="bfl w14 eh8 flc"></div>
+				<div class="bfl w14 eh6 flc"><h4>Добрать до количества:</h4></div>
+				<div id="auto-qty-stepper" class="bfl w14 eh8 flc"></div>
+				<div class="bfl bab w14 eh12 bt0 flc">
+					<div class="bfl btn w3 h1 bt6 flc" onclick="btnAutoOff();"><h4>Выключить</h4></div>
+					<div class="bfl btn w3 h1 bt5 flc" onclick="btnAutoSave();"><h4>Сохранить</h4></div>
+				</div>
+			</div>
+		</div>
+
+		<!-- ===================== Реклама ===================== -->
+		<div id="modalad" class="modalback maxhide bt9">
+			<div class="mod3bl qy30 eh34 flc">
+				<div class="ey0 mod3tl flc"><h2>Реклама</h2></div>
+				<div class="ey0 mod3bc hov" onclick="mc();"></div>
+				<div class="ey0 mod3bx hov" onclick="mc();"></div>
+				<div class="bfl w14 eh6 flc"><h4 id="ad-name">—</h4></div>
+				<div class="bfl w14 eh6 flc"><h4>Стоимость: <span id="ad-price">—</span></h4></div>
+				<div class="bfl w14 eh6 flc"><h6>Спрос вернётся к базовому</h6></div>
+				<div class="bfl bab w14 eh12 bt0 flc">
+					<div class="bfl btn w3 h1 bt6 flc" onclick="mc();"><h4>Отмена</h4></div>
+					<div class="bfl btn w3 h1 bt5 flc" onclick="btnAd();"><h4>Запустить</h4></div>
+				</div>
+			</div>
+		</div>
 
 		<!-- ===================== модалка Ошибка ===================== -->
 		<div id="modalalert" class="modalback maxhide bt9">
@@ -570,7 +709,7 @@ const datashop=[
 /*11*/{ name: "Пивной"        , type: 1 , price: 5000   , slimit: 30 , x: 8 , y: 8 , ware: [42,43,44]                    },
 /*12*/{ name: "Хозяйственный" , type: 1 , price: 6000   , slimit: 35 , x: 2 , y: 8 , ware: [45,46,47]                    },
 ];
-var dataware=[
+const dataware=[
 /*0 */{ name: "err"        , cost: 0    , sell: 0    , demand: 0  , shop: 0  },
 /*1 */{ name: "Хлеб"       , cost: 18   , sell: 30   , demand: 10 , shop: 1  },
 /*2 */{ name: "Булочки"    , cost: 12   , sell: 22   , demand: 8  , shop: 1  },
@@ -632,6 +771,8 @@ var dataware=[
 
 //------------------------------------------------- инициализация ------------------------------------------------------------------------
 
+
+
 //время
 class Tickstore{
 	constructor(){this.tick=0;this.load();}
@@ -647,7 +788,7 @@ class Jrnstore{
 	constructor(){this.items=[];this.load();if(this.items.length===0){this.items=[[0,1,-1,0,12500]];this.save();}}
 	load(){this.items=Array.isArray(ls.JRN)?ls.JRN:[];}
 	save(){ls.JRN=this.items;}
-	add(tick,op,ref,qty,sum){this.items.push([tick,op,ref,qty,sum]);this.save();}
+	add(tick,op,ref,qty,sum){this.items.push([tick,op,ref,qty,sum]); showNotification(jrnNotify(tick,op,ref,qty,sum)); this.save();}
 	cut(tick){this.items=this.items.filter(function(e){return e[0]<=tick;});this.save();}
 }
 var JRN=new Jrnstore();
@@ -663,10 +804,10 @@ var WRE=new Warestore();
 
 class STATESTORE{
 	constructor(){
-		this.player=0;   // деньги игрока
-		this.shop=[];    // касса магазинов (false = не владеет, число = касса)
-		this.ware=[];    // остатки товаров (id → кол-во)
-		this.demand=[];  // текущий спрос (id → число)
+		this.player=0; // деньги игрока
+		this.shop=[];  // касса магазинов (false = не владеет, число = касса)
+		this.ware=[];  // остатки товаров (id → кол-во)
+		this.demand=[];// текущий спрос (id → число)
 		this.load();
 	}
 	load(){ this.derive(); }
@@ -682,42 +823,25 @@ class STATESTORE{
 		}
 		var jrn=JRN.items;
 		for(var k=0;k<jrn.length;k++){
-			var tick=jrn[k][0], op=jrn[k][1], ref=jrn[k][2], qty=jrn[k][3], sum=jrn[k][4];
+			var tick=jrn[k][0], op=jrn[k][1], ref=jrn[k][2], sref=dataware[ref]?.shop||0, qty=jrn[k][3], sum=jrn[k][4];
 			switch(op){
-				case 1:{// старт — ref=-1
-					this.player+=sum;
-				}break;
-				case 2:{// покупка точки — ref=shop
-					this.player-=sum;
-					this.shop[ref]=Math.floor(sum/2);
-				}break;
-				case 3:{// продажа точки — ref=shop
-					this.player+=sum;
-					this.shop[ref]=false;
-					var wlist=datashop[ref].ware;
-					for(var w=0;w<wlist.length;w++) this.ware[wlist[w]]=0;
-				}break;
-				case 4:{// закупка товара — ref=ware, shop=dataware[ref].shop
-					this.shop[dataware[ref].shop]-=sum;
-					this.ware[ref]+=qty;
-				}break;
-				case 5:{// продажа товара — ref=ware, shop=dataware[ref].shop
-					this.shop[dataware[ref].shop]+=sum;
-					this.ware[ref]-=qty;
-				}break;
-				case 6:{// взнос — ref=shop
-					this.player-=sum;
-					this.shop[ref]+=sum;
-				}break;
-				case 7:{// вывод — ref=shop
-					this.player+=sum;
-					this.shop[ref]-=sum;
-				}break;
-				case 8:{// реклама — ref=shop
-					this.shop[ref]-=sum;
-				}break;
-				case 9:{// отказ — ничего
-				}break;
+				//----старт
+				case  1:{this.player+=sum;}break;// старт — ref=-1
+				case  2:{this.player-=sum; this.shop[ref]=Math.floor(sum/2);}break;// покупка точки — ref=shop
+				case  3:{this.player+=sum; this.shop[ref]=false; const wlist=datashop[ref].ware; for(var w=0;w<wlist.length;w++) this.ware[wlist[w]]=0; }break;// продажа точки — ref=shop
+				case  4:{this.player-=sum; this.shop[ref]+=sum; }break;// взнос — ref=shop
+				case  5:{this.player+=sum; this.shop[ref]-=sum; }break;// вывод — ref=shop
+				case  6:{this.shop[sref]-=sum; this.demand[ref]=dataware[ref].demand; }break;// реклама — ref=ware
+				case 10:{this.shop[sref]+=sum; this.ware[ref]-=qty; }break;// успешная продажа товара — ref=ware, shop=dataware[ref].shop
+				case 11:{if(this.demand[ref]>0) this.demand[ref]--; }break;// провальная продажа товара — ref=ware, shop=dataware[ref].shop
+				case 20:{this.shop[sref]-=sum; this.ware[ref]+=qty; }break;// успешная закупка товара вручную  — ref=ware, shop=dataware[ref].shop
+				case 21:{this.shop[sref]-=sum; this.ware[ref]+=qty; }break;// успешная закупка товара по контракту  — ref=ware, shop=dataware[ref].shop
+				case 22:break;// провальная закупка товара по контракту мало места
+				case 23:break;// провальная закупка товара по контракту мало кассы
+				case 25:{this.shop[sref]-=sum; this.ware[ref]+=qty; }break;// успешная закупка товара по автоматике
+				case 26:break;// провальная закупка товара по автоматике мало места
+				case 27:break;// провальная закупка товара по автоматике мало кассы
+				default:break;
 			}
 		}
 	}
@@ -740,7 +864,9 @@ function rfrUSERdataview(){
 	rfrTime();
 	rfrMap();
 	rfrShop();
-};
+	rfrWare();
+	stepperRfrAll();
+}
 
 //------------------------------------------- КАРТА ----------------------------------------
 
@@ -769,6 +895,8 @@ function rfrMap(){
 	fDi('map-grid',s);
 }
 
+var fastTick=0;
+
 function changeDay(d){
 	if(d<0){
 		const day=~~(TIME.tick/1440);
@@ -776,8 +904,11 @@ function changeDay(d){
 		const t=Math.max((day-1)*1440,0);
 		JRN.cut(t);
 		TIME.set(t);
+		fastTick=0;
 	}else{
-		TIME.set(TIME.tick+1440);
+		fastTick=(Math.floor(TIME.tick/1440)+1)*1440;
+		//const target=(~~(TIME.tick/1440)+1)*1440;
+		//while(TIME.tick<target) updateGame();
 	}
 	rfrUSERdataview();
 }
@@ -796,24 +927,27 @@ function alShop(i){
 
 function rfrShop(){
 	let ds=datashop[currshop];
-	byId('p-name').innerHTML=ds.name;
-	byId('p-type').innerHTML=datashoptype[ds.type].name;
-	byId('p-cash').innerHTML='$'+(ST.shop[currshop]||0);
-	byId('p-stock').innerHTML=ds.ware.reduce((s, w)=>s+(ST.ware[w]||0), 0)+' / '+ds.slimit;
-	byId('p-sales').innerHTML='0';
-	byId('p-revenue').innerHTML='$0';
-	ml('btn-buy'); ml('btn-sell'); ml('btn-invest'); ml('btn-withdraw');
+	byId('back2').style.backgroundImage='url(/img/bg/'+(10+ds.type)+'.webp)';
+	fDi('p-name','<span>'+ds.name+'<sub>'+datashoptype[ds.type].name+'</sub></span>');
+	fDi('p-cash','<span>$'+(ST.shop[currshop]||0)+'<sub>касса</sub></span>');
+	fDi('p-stock','<span>'+(ds.ware.reduce((s, w)=>s+(ST.ware[w]||0), 0)+' / '+ds.slimit)+'<sub>склад</sub></span>');
+	fDi('p-sales','<span>'+'0'+'<sub>продажи</sub></span>');
+	fDi('p-revenue','<span>$'+'0'+'<sub>выручка</sub></span>');
+	stepperInit('invest-stepper', 1, ST.player, stepperGet('invest-stepper'), null);
+	stepperInit('withdraw-stepper', 1, ST.shop[currshop]||0, stepperGet('withdraw-stepper'), null);
+	ml('btn-buy'); ml('btn-sell'); ml('btn-invest'); ml('btn-withdraw'); ml('btn-nuby');
 	const own=ST.shop[currshop]!=false;
 	const canBuy=!own && ST.player>=ds.price;
-	if(own){ mr('btn-sell'); mr('btn-invest'); mr('btn-withdraw'); }
-	else if(canBuy){ mr('btn-buy'); }
+	if(own){ mr('btn-sell'); mr('btn-invest'); mr('btn-withdraw'); 
+	}else if(canBuy){ mr('btn-buy'); 
+	}else{mr('btn-nuby');}
 	s='';
 	for(let k=0;k<ds.ware.length;k++){
 		const id=ds.ware[k];
 		const dw=dataware[id];
 		const qty=ST.ware[id]||0;
-		s+='<div class="btn x'+((k%3)*3+2)+' y'+(~~(k/3)*3+1)+' w3 h3 bt9 t'+(5+(k%4))+' hov flc" onclick="alWare('+id+');">'; //xshop maxhide
-		s+='<div class="bab ex0 ey0 ew24 eh24" style="background: no-repeat center/70% url(/img/ware/'+id+'.webp);"></div>';
+		s+='<div class="btn x'+((k%3)*3+2)+' y'+(~~(k/3)*3+1)+' w3 h3 bt9 t'+(5+(k%4))+' hov flc" onclick="alWare('+id+');" '+((!own)?' style="filter: grayscale(100%);"':'')+'>'; //xshop maxhide 
+		s+='<div class="bab ex0 ey0 ew24 eh24" style="background: no-repeat center/70% url(/img/ware/'+id+'.webp);" ></div>';
 		s+='<div class="bab ex0 ey24 ew30 eh4 fll btw"><h6>'+dw.name+'</h6></div>';
 		if(WRE.items[id].periodic.on) s+='	<div class="bab ex22 ey1 ew5 eh5 flc b2 br1 c0"><h2>К</h2></div>';
 		if(WRE.items[id].auto.on)s+='		<div class="bab ex22 ey7 ew5 eh5 flc b2 br1 c0"><h2>А</h2></div>';
@@ -825,70 +959,214 @@ function rfrShop(){
 
 function alBuy(){
 	let ds=datashop[currshop];
+	byId('modalbuy-name').innerHTML=ds.name;
+	byId('modalbuy-price').innerHTML='$'+ds.price;
+	byId('modalbuy-cash').innerHTML='$'+Math.floor(ds.price/2);
+	mo('modalbuy');
+}
+
+function btnBuy(){
+	let ds=datashop[currshop];
 	if(ST.player<ds.price){ ma('Не хватает денег'); return; }
 	JRN.add(TIME.tick, 2, currshop, 1, ds.price);
 	rfrUSERdataview();
+	mc();
 }
 
 function alSell(){
-	if(ST.shop[currshop]===false){ ma('Точка не ваша'); return; }
 	let ds=datashop[currshop];
-	let sv=0;
-	for(let w=0;w<ds.ware.length;w++) sv+=dataware[ds.ware[w]].cost*(ST.ware[ds.ware[w]]||0);
+	let sv=0; for(let i=0;i<ds.ware.length;i++) sv+=dataware[ds.ware[i]].cost*(ST.ware[ds.ware[i]]||0);
+	let income=Math.floor(ds.price/2)+ST.shop[currshop]+sv;
+	byId('modalsell-name').innerHTML=ds.name;
+	byId('modalsell-sum').innerHTML='$'+income;
+	mo('modalsell');
+}
+
+function btnSell(){
+	let ds=datashop[currshop];
+	if(ST.shop[currshop]===false){ ma('Точка не ваша'); return; }
+	let sv=0; for(let i=0;i<ds.ware.length;i++) sv+=dataware[ds.ware[i]].cost*(ST.ware[ds.ware[i]]||0);
 	let income=Math.floor(ds.price/2)+ST.shop[currshop]+sv;
 	JRN.add(TIME.tick, 3, currshop, 1, income);
 	rfrUSERdataview();
+	mc();
 	alMap();
 }
 
 function alInvest(){
-	if(ST.shop[currshop]===false){ ma('Точка не ваша'); return; }
-	let v=~~prompt('Сумма взноса:','');
+	mo('modalinvest');
+}
+function btnInvest(){
+	let v=stepperGet('invest-stepper');
 	if(v<=0){ ma('Сумма должна быть больше нуля'); return; }
 	if(ST.player<v){ ma('Не хватает денег'); return; }
-	JRN.add(TIME.tick, 6, currshop, 0, v);
+	JRN.add(TIME.tick, 4, currshop, 0, v);
 	rfrUSERdataview();
+	mc();
 }
 
 function alWithdraw(){
-	if(ST.shop[currshop]===false){ ma('Точка не ваша'); return; }
-	let v=~~prompt('Сумма изъятия:','');
+	mo('modalwithdraw');
+}
+
+function btnWithdraw(){
+	let v=stepperGet('withdraw-stepper');
 	if(v<=0){ ma('Сумма должна быть больше нуля'); return; }
 	if(ST.shop[currshop]<v){ ma('В кассе нет столько денег'); return; }
-	JRN.add(TIME.tick, 7, currshop, 0, v);
+	JRN.add(TIME.tick, 5, currshop, 0, v);
 	rfrUSERdataview();
+	mc();
 }
 
 
 //------------------------------------------- ТОВАР ----------------------------------------
 
-function alWare(){
+var currware=0;
+
+function alWare(id){
+	if(id) currware=id;
 	clearForAlign('ware');
 	mr('back3');
-	//rfrGhost();
+	rfrWare();
 	mm('ware');
 }
+
+function rfrWare(){
+	const cs=dataware[currware]?.shop||0;
+	const dw=dataware[currware];
+	const ds=datashop[cs];
+	const qty=ST.ware[currware]||0;
+	const own=ST.shop[cs]!=false;
+	fDi('w-name','<span>'+dw.name+'<sub>'+ds.name+' '+datashoptype[ds.type].name+'</sub></span>');
+	fDi('w-cost','<span>$'+dw.cost+'<sub>цена закупки</sub></span>');
+	fDi('w-sell','<span>$'+dw.sell+'<sub>цена продажи</sub></span>');
+	fDi('w-stock','<span>'+(ST.ware[currware]||0)+'<sub>на складе</sub></span>');
+	fDi('w-current','<span>'+(ST.demand[currware]||0)+'<sub>спрос</sub></span>');
+	
+	cr('btn-periodic','b2'); cr('btn-periodic','bt4');
+	ca('btn-periodic', WRE.items[currware].periodic.on?'b2':'bt4');
+	cr('btn-auto','b2'); cr('btn-auto','bt4');
+	ca('btn-auto', WRE.items[currware].auto.on?'b2':'bt4');
+	
+	const ds2=datashop[dw.shop];
+	const used2=ds2.ware.reduce((s,id)=>s+(ST.ware[id]||0),0);
+	const maxQty=Math.min(Math.floor((ST.shop[dw.shop]||0)/dw.cost), ds2.slimit-used2);
+	stepperInit('buyonce-stepper', 1, Math.max(0,maxQty), stepperGet('buyonce-stepper'), function(v){ byId('buyonce-sum').innerHTML='$'+(v*dw.cost); });
+	stepperInit('periodic-qty-stepper', 1, 99, stepperGet('periodic-qty-stepper'), null);
+	stepperInit('periodic-days-stepper', 1, 999, stepperGet('periodic-days-stepper'), null);
+	stepperInit('auto-space-stepper', 1, 100, stepperGet('auto-space-stepper'), null);
+	stepperInit('auto-cash-stepper', 1, 99999, stepperGet('auto-cash-stepper'), null);
+	stepperInit('auto-qty-stepper', 1, 99, stepperGet('auto-qty-stepper'), null);
+	s='';
+	s+='<div class="bab ex0  ey0  w7 h7 bt9 br2 flc" '+((!own)?' style="filter: grayscale(100%);"':'')+'>'; //xshop maxhide 
+	s+='<div class="bab ex10 ey10 w5 h5" style="background: no-repeat center/70% url(/img/ware/'+currware+'.webp);" ></div>';
+	s+='<div class="bab ex0  ey60 ew68 eh8 br2 flc btw"><h2>'+dw.name+'</h2></div>';
+	s+='</div>';
+	fDi('ware-grid',s);
+}
+
+
+function alBuyOnce(){ byId('buyonce-name').innerHTML=dataware[currware].name; byId('buyonce-sum').innerHTML='$0'; mo('modalbuyonce'); }
+
+function btnBuyOnce(){
+	let v=stepperGet('buyonce-stepper');
+	if(v<=0){ ma('Введите количество больше нуля'); return; }
+	let w=dataware[currware];
+	let ds=datashop[w.shop];
+	let sum=v*w.cost;
+	if(ST.shop[w.shop]<sum){ ma('Не хватает денег в кассе'); return; }
+	let used=ds.ware.reduce((s,id)=>s+(ST.ware[id]||0),0);
+	if(used+v>ds.slimit){ ma('Склад переполнен: свободно '+(ds.slimit-used)); return; }
+	JRN.add(TIME.tick, 20, currware, v, sum);
+	rfrUSERdataview();
+	mc();
+}
+
+
+function alPeriodic(){ byId('periodic-name').innerHTML=dataware[currware].name; mo('modalperiodic'); }
+
+function btnPeriodicSave(){
+	let w=WRE.items[currware].periodic;
+	w.qty=stepperGet('periodic-qty-stepper');
+	w.days=stepperGet('periodic-days-stepper');
+	w.on=w.qty>0;
+	w.left=w.days;
+	WRE.save();
+	rfrUSERdataview()
+	mc();
+}
+
+function btnPeriodicOff(){
+	let w=WRE.items[currware].periodic;
+	w.on=false;
+	w.qty=0;
+	w.days=0;
+	w.left=0;
+	WRE.save();
+	rfrUSERdataview()
+	mc();
+}
+
+function alAutomation(){ byId('automation-name').innerHTML=dataware[currware].name; mo('modalautomation'); }
+
+function btnAutoSave(){
+	let a=WRE.items[currware].auto;
+	a.space=stepperGet('auto-space-stepper');
+	a.cash=stepperGet('auto-cash-stepper');
+	a.qty=stepperGet('auto-qty-stepper');
+	a.on=a.qty>0;
+	WRE.save();
+	rfrUSERdataview()
+	mc();
+}
+
+function btnAutoOff(){
+	let a=WRE.items[currware].auto;
+	a.on=false;
+	a.space=0;
+	a.cash=0;
+	a.qty=0;
+	WRE.save();
+	rfrUSERdataview()
+	mc();
+}
+
+function alAd(){
+	let dw=dataware[currware];
+	let price=dw.sell*10; // цена рекламы — временно, потом настроить
+	byId('ad-name').innerHTML=dw.name;
+	byId('ad-price').innerHTML='$'+price;
+	mo('modalad');
+}
+
+function btnAd(){
+	let dw=dataware[currware];
+	let price=dw.sell*10;
+	let sh=dw.shop;
+	if(ST.shop[sh]<price){ ma('Не хватает денег в кассе'); return; }
+	JRN.add(TIME.tick, 6, currware, 0, price);
+	rfrUSERdataview();
+	mc();
+}
+
 
 //------------------------------------------- ЖУРНАЛЫ ----------------------------------------
 
 function alJmap(){
 	clearForAlign('jmap');
-	mr('back4');
-	//rfrGhost();
+	mr('back3');
 	mm('jmap');
 }
 
 function alJshop(){
 	clearForAlign('jshop');
-	mr('back5');
-	//rfrGhost();
+	mr('back3');
 	mm('jshop');
 }
 
 function alJware(){
 	clearForAlign('jware');
-	mr('back6');
-	//rfrGhost();
+	mr('back3');
 	mm('jware');
 }
 
@@ -897,8 +1175,127 @@ function alBlackMarket(){
 }
 
 
+//------------------------------------------- СТЕППЕР
+
+var STEPPERS={};
+var STEP_HOLD={active:false, timer:null};
+
+function stepperInit(id, min, max, value, cb){
+	STEPPERS[id]={min:min, max:max, value:value, cb:cb||null};
+	stepperRfr(id);
+}
+
+function stepperRfr(id){
+	const st=STEPPERS[id];
+	const el=byId(id);
+	if(!st || !el) return;
+	if(st.value<st.min) st.value=st.min;
+	if(st.value>st.max) st.value=st.max;
+	el.innerHTML=
+		'<div class="bfs ew10 eh8 btn flc '+(st.value>st.min?'bt4':'bt7')+'" onmousedown="stepperHold(\''+id+'\',-100)" onmouseup="stepperRelease()" onmouseleave="stepperRelease()" ontouchstart="stepperHold(\''+id+'\',-100)" ontouchend="stepperRelease()"><h3>-100</h3></div>'+
+		'<div class="bfs ew8  eh8 btn flc '+(st.value>st.min?'bt4':'bt7')+'" onmousedown="stepperHold(\''+id+'\',-1)" onmouseup="stepperRelease()" onmouseleave="stepperRelease()" ontouchstart="stepperHold(\''+id+'\',-1)" ontouchend="stepperRelease()"><h3>-1</h3></div>'+
+		'<div class="bfs ew36 eh8 bt0 flc"><h1>'+st.value+'</h1></div>'+
+		'<div class="bfs ew8  eh8 btn flc '+(st.value<st.max?'bt4':'bt7')+'" onmousedown="stepperHold(\''+id+'\',1)" onmouseup="stepperRelease()" onmouseleave="stepperRelease()" ontouchstart="stepperHold(\''+id+'\',1)" ontouchend="stepperRelease()"><h3>+1</h3></div>'+
+		'<div class="bfs ew10 eh8 btn flc '+(st.value<st.max?'bt4':'bt7')+'" onmousedown="stepperHold(\''+id+'\',100)" onmouseup="stepperRelease()" onmouseleave="stepperRelease()" ontouchstart="stepperHold(\''+id+'\',100)" ontouchend="stepperRelease()"><h3>+100</h3></div>';
+}
+
+function stepperClick(id, delta){
+	const st=STEPPERS[id];
+	let v=st.value+delta;
+	if(v<st.min) v=st.min;
+	if(v>st.max) v=st.max;
+	if(v===st.value) return;
+	st.value=v;
+	stepperRfr(id);
+	if(st.cb) st.cb(v);
+}
+
+function stepperHold(id, delta){
+	stepperClick(id, delta);
+	stepperRelease();
+	let delay=400;
+	function tick(){
+		stepperClick(id, delta);
+		delay=Math.max(50, Math.floor(delay*0.7));
+		if(STEP_HOLD.active) STEP_HOLD.timer=setTimeout(tick, delay);
+	}
+	STEP_HOLD.active=true;
+	STEP_HOLD.timer=setTimeout(tick, delay);
+}
+
+function stepperRelease(){
+	STEP_HOLD.active=false;
+	if(STEP_HOLD.timer){ clearTimeout(STEP_HOLD.timer); STEP_HOLD.timer=null; }
+}
+
+function stepperGet(id){ return STEPPERS[id] ? STEPPERS[id].value : 0; }
+
+function stepperRfrAll(){
+	for(const id in STEPPERS) stepperRfr(id);
+}
 
 
+//------------------------------------------- уведомления -------------------------------------------
+
+function showNotification(message){
+	const container=document.getElementById('notifications-container');
+	const notification=document.createElement('div');
+	notification.className='notification';
+	notification.innerHTML='<h6 class="wn">'+message+'</h6>';
+	container.prepend(notification);
+	setTimeout(() => {
+		notification.classList.add('sinking');
+		notification.addEventListener('animationend', () => notification.remove());
+	}, 3000);
+}
+
+function jrnNotify(tick,op,ref,qty,sum){
+	switch(op){
+		case 1:  return 'Старт: +$'+sum;
+		case 2:  return 'Куплена точка: '+datashop[ref].name+' - $'+sum;
+		case 3:  return 'Продана точка: '+datashop[ref].name+' + $'+sum;
+		case 4:  return 'Взнос: $'+sum+' в '+datashop[ref].name;
+		case 5:  return 'Изъятие: $'+sum+' из '+datashop[ref].name;
+		case 6:  return 'Реклама: '+dataware[ref].name+' - $'+sum;
+		case 10: return 'Продано: '+dataware[ref].name+' + $'+sum;
+		case 11: return 'Отказ: '+dataware[ref].name+' нет в наличии';
+		case 20: return 'Закуплено: '+dataware[ref].name+' +'+qty+' -$'+sum;
+		case 21: return 'Контракт: '+dataware[ref].name+' +'+qty+' -$'+sum;
+		case 22: return 'Отказ закупки: '+dataware[ref].name+' — мало места';
+		case 23: return 'Отказ закупки: '+dataware[ref].name+' — мало кассы';
+		case 25: return 'Авто-закупка: '+dataware[ref].name+' +'+qty+' --$'+sum;
+		case 26: return 'Отказ авто: '+dataware[ref].name+' — мало места';
+		case 27: return 'Отказ авто: '+dataware[ref].name+' — мало кассы';
+		default: return 'Операция '+op;
+	}
+}
+
+//------------------------------------------- АНИМАЦИЯ И ТИКИ ----------------------------------------
+
+function tryBuys(){//попытки покупок
+	let changed=false;                                     // флаг: были ли операции за тик
+	for(let i=1;i<datashop.length;i++){                    // перебор всех магазинов (с 1, [0]=err)
+		if(ST.shop[i]===false) continue;                   // магазин не куплен — пропуск
+		const ds=datashop[i];                              // данные магазина
+		for(let k=0;k<ds.ware.length;k++){                 // перебор всех товаров магазина
+			const id=ds.ware[k];                           // id товара
+			const d=ST.demand[id]||0;                      // текущий спрос на товар
+			if(d<=0) continue;                             // спроса нет — покупатель не приходит
+			const p=d/1440;                                // вероятность в тик: demand покупателей за день (1440 тиков)
+			const r=rand(TIME.tick*100000 + i*1000 + id);  // детерминированный rand от (тик, магазин, товар)
+			if(r<p){                                       // покупатель пришёл
+				const qty=ST.ware[id]||0;                  // остаток на складе
+				if(qty>0){                                 // товар есть
+					JRN.add(TIME.tick, 10, id, 1, dataware[id].sell);  // продажа: +sell в кассу, −1 со склада
+				}else{                                     // товара нет
+					JRN.add(TIME.tick, 11, id, 0, 0);      // отказ: demand−1
+				}
+				changed=true;                              // была операция
+			}
+		}
+	}
+	if(changed) rfrUSERdataview();                         // если были операции — пересчёт и обновление UI
+}
 
 //------------------------------------------- АНИМАЦИЯ И ТИКИ ----------------------------------------
 
@@ -914,6 +1311,7 @@ function rfrTime(){
 function updateGame(){
 	TIME.inc();
 	rfrTime();
+	tryBuys();
 }
 
 function updateAnimations(dt){
@@ -921,6 +1319,7 @@ function updateAnimations(dt){
 	residents.update(dt);
 }
 
+/*
 function animate(){
 	var now=performance.now();
 	var delta=now-lastTime;
@@ -929,6 +1328,25 @@ function animate(){
 	while(accumulated>=TICK_LENGTH_MS){
 		updateGame();
 		accumulated-=TICK_LENGTH_MS;
+	}
+	updateAnimations(Math.min(delta,100)/1000);
+	requestAnimationFrame(animate);
+}
+*/
+function animate(){
+	var now=performance.now();
+	var delta=now-lastTime;
+	lastTime=now;
+	accumulated+=delta;
+	if(fastTick>0){
+		for(let i=0;i<25 && TIME.tick<fastTick;i++) updateGame();
+		if(TIME.tick>=fastTick){ fastTick=0; rfrUSERdataview(); }
+		accumulated=0;
+	}else{
+		while(accumulated>=TICK_LENGTH_MS){
+			updateGame();
+			accumulated-=TICK_LENGTH_MS;
+		}
 	}
 	updateAnimations(Math.min(delta,100)/1000);
 	requestAnimationFrame(animate);
