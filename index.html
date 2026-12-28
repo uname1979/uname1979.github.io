@@ -4,7 +4,7 @@
 <title>Из грязи в князи</title>
 <meta charset="utf-8">
 <meta content="initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no" name="viewport">
-<meta name="description" content="MMO RPG Стратегия нового поколения. Полная свобода, Небывалая вариативность, Абсолютное погружение.">
+<meta name="description" content="Стратегия нового поколения. Полная свобода, Небывалая вариативность, Абсолютное погружение.">
 <style>.new {}</style>
 <script>
 	//--------- генерация CSS
@@ -13,16 +13,11 @@
 		ssheet.insertRule(".c"+i+" {color: var(--c"+i+");}");
 		ssheet.insertRule(".b"+i+" {background: var(--c"+i+");}");
 		ssheet.insertRule(".bt"+i+" {background: var(--t"+i+");}");
-		ssheet.insertRule(".bf"+i+" {background-color: var(--c"+i+"); box-shadow: 0px 0px calc(var(--q)*1) var(--c"+i+"), 0px 0px calc(var(--q)*2) var(--c"+i+"), 0px 0px calc(var(--q)*3) var(--c"+i+"); }");
-		ssheet.insertRule(".bg"+i+" {--bg: var(--c"+i+");}");
-		ssheet.insertRule(".bgt"+i+" {--bg: var(--t"+i+");}");
 		ssheet.insertRule(".t"+i+" {transition-duration: "+i*0.1+"s;}");
 	}
 	for(let i=0; i<100; i++) {
 		ssheet.insertRule(".x" +i+" {left: calc(var(--dlef) + (var(--q) * (10*"+i+")));}");
-		ssheet.insertRule(".rx"+i+" {left: calc( (var(--q) * (10*"+i+")));}");
 		ssheet.insertRule(".y" +i+" {top:  calc(var(--dtop) + (var(--q) * (10*"+i+")));}");
-		ssheet.insertRule(".ry"+i+" {top:  calc( (var(--q) * (10*"+i+")));}");
 		ssheet.insertRule(".w"+i+"  {width: calc((var(--q)*"+(8+10*(i-1))+"));}");
 		ssheet.insertRule(".h"+i+"  {height:calc((var(--q)*"+(8+10*(i-1))+"));}");
 	}
@@ -35,7 +30,6 @@
 </script>
 <link href="/css/font.css" rel="stylesheet">
 <style>
-
 body, .bkimg, .ftimg { background-size: cover; background-position: center; background-repeat: no-repeat; }
 
 :root {
@@ -256,6 +250,15 @@ h6	{font-size: calc(var(--q)*2.4);	line-height: calc(var(--q) * 2.6); margin: ca
 .buyer.happy { transform: translateX(calc(var(--q)*200)); opacity: 0.1; width: 0; filter: brightness(1.6); }
 .buyer.angry { transform: translateX(calc(var(--q)*200)); opacity: 0.1; width: 0; filter: brightness(0.6) sepia(1) saturate(2) hue-rotate(calc((0 - 38) * 1deg)); animation: shake 0.05s infinite; }
 @keyframes shake { 0%,100% { translate: 0 0; } 25% { translate: calc(var(--q)*-1) 0; } 75% { translate: calc(var(--q)*1) 0; }}
+
+#tutbox{position:fixed;cursor:pointer;display:none}
+#tutbox *{pointer-events:none!important}
+.tutpulse{ position: absolute; border: calc(var(--q)*0.8) solid hsl(120, 99%, 50%); border-radius: 50%; opacity: 0; animation: tutPulse 2s ease-out infinite; pointer-events: none; aspect-ratio: 1; height: 100%; }
+.tutpulse:nth-child(2){animation-duration:2.7s}
+.tutpulse:nth-child(3){animation-duration:3.4s}
+.tutpulse:nth-child(4){animation-duration:4.4s}
+.tutpulse:nth-child(5){animation-duration:1.4s}
+@keyframes tutPulse{0%{transform:scale(.5);opacity:0}20%{opacity:.8}100%{transform:scale(1.5);opacity:0}}
 </style>
 <script>
 	document.oncontextmenu=cmenu; function cmenu(){return false;}
@@ -266,7 +269,6 @@ h6	{font-size: calc(var(--q)*2.4);	line-height: calc(var(--q) * 2.6); margin: ca
 	const qAll=document.querySelectorAll.bind(document);
 	const byId=document.getElementById.bind(document);
 	const byCl=document.getElementsByClassName.bind(document);
-	const bTag=document.getElementsByTagName.bind(document);
 	const bPrp=document.documentElement.style.setProperty.bind(document.documentElement.style);
 	const fDi=(targetId, html)=>{const fragment=document.createRange().createContextualFragment(html); if(!targetId) return fragment; const c=document.getElementById(targetId); if(!c) return; c.replaceChildren(fragment); };
 	const mr=function(a){byId(a).classList.remove("minhide");};
@@ -276,9 +278,6 @@ h6	{font-size: calc(var(--q)*2.4);	line-height: calc(var(--q) * 2.6); margin: ca
 	const ca=function(a,c){byId(a).classList.add(c);};
 	const cr=function(a,c){byId(a).classList.remove(c);};
 	const cls=function(a,rem,add){ const el=byId(a).classList; if(rem) el.remove(rem); if(add) el.add(add);};
-	const chk=function(a,v=true){byId(a).checked=v;};
-	const uchk=function(a){byId(a).checked=false;};
-	const tchk=function(a){const e=byId(a); e.checked=!e.checked;};
 	const mo=function(a){if(!mostorage.includes(a)){ mostorage[mocount]=a; mocount++; sr(a);}};
 	const mc=function(){if(mocount!=0 && mcblock){mocount--; const modalId=mostorage[mocount]; sl(modalId); delete mostorage[mocount];}};
 	const mx=function(){if(mocount!=0){mocount--; const modalId=mostorage[mocount]; sl(modalId); delete mostorage[mocount];}};
@@ -299,6 +298,7 @@ h6	{font-size: calc(var(--q)*2.4);	line-height: calc(var(--q) * 2.6); margin: ca
 </script>
 <script src="/lib/dragscrollnew.js"></script>
 <script src="/lib/residents.js"></script>
+<script src="/lib/tutorial.js"></script>
 </head>
 <body onmousedown="return false;" onselectstart="return false;" onLoad="qAll('.preloader').forEach(function(el) {el.style.display='none';}); ">
 <div id="hmain" class="hmain">
@@ -307,9 +307,10 @@ h6	{font-size: calc(var(--q)*2.4);	line-height: calc(var(--q) * 2.6); margin: ca
 <div id="back1" class="bkimg" style="background-image: url('/img/bg/10.webp');"></div>
 <div id="back2" class="bkimg" style="background-image: url('/img/bg/11.webp');"></div>
 <div id="back3" class="bkimg" style="background-image: url('/img/bg/15.webp');"></div>
-<div id="back4" class="bkimg" style="background-image: url('/img/bg/15.webp');"></div>
-<div id="back5" class="bkimg" style="background-image: url('/img/bg/15.webp');"></div>
-<div id="back6" class="bkimg" style="background-image: url('/img/bg/15.webp');"></div>
+<div id="back4" class="bkimg" style="background-image: url('/img/bg/16.webp');"></div>
+<div id="back5" class="bkimg" style="background-image: url('/img/bg/17.webp');"></div>
+<div id="back6" class="bkimg" style="background-image: url('/img/bg/18.webp');"></div>
+<div id="back7" class="bkimg" style="background-image: url('/img/bg/10.webp');"></div>
 </div>
 
 <div id="rmain" class="maxhide minhide t5">
@@ -318,9 +319,6 @@ h6	{font-size: calc(var(--q)*2.4);	line-height: calc(var(--q) * 2.6); margin: ca
 <div class="bab x0  y0  w5  h1 xmap maxhide bt9 t6 fll"><div><h2 id="mapplayer"><span>$12500<sub>капитал</sub></span></h2></div></div>
 <div class="btn x8  y0  w3  h1 xmap maxhide bt4 t4 flc" onclick="alJmap();"><div><h3><span>Журнал<sub>персонажа</sub></span></h3></div></div>
 <div class="bab x0  y9  w2  h2 xmap maxhide bt7 t5 flc bbr" onclick="alBlackMarket();"><div><h3><span>Черный<sub>рынок</sub></span></h3></div></div>
-
-
-<div class="btn x4  y10 w1  h1 xmap maxhide bt4 t6 flc" onclick="tutEdit();"><h4>?</h4></div>
 <div class="btn x6  y10 w1  h1 xmap maxhide bt4 t6 flc" onclick="changeDay(-1);"><h4>◀</h4></div>
 <div class="bab x7  y10 w3  h1 xmap maxhide bt6 t7 flc"><div><h3 class="c"><span id="mapday"></span></h3></div></div>
 <div class="btn x10 y10 w1  h1 xmap maxhide bt4 t6 flc" onclick="changeDay(1);"><h4>▶</h4></div>
@@ -444,7 +442,7 @@ h6	{font-size: calc(var(--q)*2.4);	line-height: calc(var(--q) * 2.6); margin: ca
 	<div class="bfs w20 eh4 flc"><h4>Количество:</h4></div>
 	<div class="bfs w20 eh8 flc" id="mbuyoncestepper"></div>
 	<div class="bfs w20 eh4 flc"><h4 id="mbuyonceinfo"></h4></div>
-	<div class="bfs w20 eh11 bt0 flc"><div class="bfl btn w3 h1 bt6 flc" onclick="mc();"><h3>Нет</h3></div><div class="bfl btn w3 h1 bt4 flc" onclick="btnBuyOnce();"><h3>Закупить</h3></div></div>
+	<div class="bfs w20 eh11 bt0 flc"><div class="bfl btn w3 h1 bt6 flc" onclick="mc();"><h3>Нет</h3></div><div class="bfl btn w3 h1 bt4 flc" onclick="btnBuyOnce();"><h3>Купить</h3></div></div>
 </div></div>
 
 <!-- ===================== Реклама ===================== -->
@@ -484,20 +482,20 @@ h6	{font-size: calc(var(--q)*2.4);	line-height: calc(var(--q) * 2.6); margin: ca
 	<div class="bfs w20 eh8 flc" id="mautospacestepper"></div>
 	<div class="bfs w20 eh4 flc"><h4>Деньги в кассе ≥ :</h4></div>
 	<div class="bfs w20 eh8 flc" id="mautocashstepper"></div>
-	<div class="bfs w20 eh4 flc"><h4>Докупить до количества:</h4></div>
+	<div class="bfs w20 eh4 flc"><h4>Докупить до количества: </h4></div>
 	<div class="bfs w20 eh8 flc" id="mautoqtystepper"></div>
 	<div class="bfs w20 eh11 bt0 flc"><div class="bfl btn w3 h1 bt6 flc" onclick="btnAutoOff();"><h3>Отменить</h3></div><div class="bfl btn w4 h1 bt4 flc" onclick="btnAutoSave();"><h3>Распорядиться</h3></div></div>
 </div></div>
 
 <!-- ===================== Черный рынок ===================== -->
-<div id="modalblackmarket" class="modalback maxhide bt9"><div class="mod3bl y3 h5 flc">
+<div id="modalblackmarket" class="modalback maxhide bt9"><div class="mod3bl y3 h6 flc">
 	<div class="ey0 mod3tl flc"><h2>Чёрный рынок</h2></div><div class="ey0 mod3bc hov" onclick="mc();"></div> <div class="ey0 mod3bx hov" onclick="mc();"></div>
-	<div class="bfs w20 eh3 bt0 flc pen"></div>
+	<div class="bfs w20 eh5 bt0 flc pen"></div>
 	<div class="bfl w20 eh3 flc"><h4>Сделки без лишних вопросов</h4></div>
-	<div class="bfs w20 eh3 bt0 flc pen"></div>
-	<div class="bfl w20 eh8 flc"><div class="bfl btn w10 h1 bt1 flc" onclick="bmResetAll();"><h3>Сбросить весь прогресс</h3></div></div>
-	<div class="bfl w20 eh8 flc"><div class="bfl btn w10 h1 bt5 flc" onclick="bmAddMoney();"><h3>Добавить $100 000 в капитал</h3></div></div>
-	<div class="bfl w20 eh8 flc"><div class="bfl btn w10 h1 bt4 flc" onclick="/*bmResetCon();*/tutStart();"><h3>Сбросить обучение</h3></div></div>
+	<div class="bfs w20 eh1 bt0 flc pen"></div>
+	<div class="bfl w20 eh8 flc"><div class="bfl btn w10 h1 bt1 flc" onclick="bmResetAll();location.reload();"><h3>Сбросить весь прогресс</h3></div></div>
+	<div class="bfl w20 eh8 flc"><div class="bfl btn w10 h1 bt5 flc" onclick="bmAddMoney();location.reload();"><h3>Добавить $100 000 в капитал</h3></div></div>
+	<div class="bfl w20 eh8 flc"><div class="bfl btn w10 h1 bt4 flc" onclick="tutStart();location.reload();"><h3>Сбросить обучение</h3></div></div>
 </div></div>
 
 <!-- ===================== модалка Ошибка ===================== -->
@@ -524,8 +522,15 @@ h6	{font-size: calc(var(--q)*2.4);	line-height: calc(var(--q) * 2.6); margin: ca
 	<div class="bfs w10 eh12 bt0 flc"><div class="bfl btn w3 h1 bt1 flc" onclick="location.reload();"><h4>Перезагрузить</h4></div></div>
 </div></div>
 
-<div id="tutback" class="afr minhide bt9"></div>
-<div id="tutcontainer"></div>
+<div id="tutback" class="afr minhide bt9 o3"></div>
+<div id="tutcontainer">
+	<div id="tutbox">
+		<div class="bab ex0 ey0 ew8 eh8 brp" style="outline: var(--q) solid var(--t2);"></div>
+		<div class="bab ex0 ey0 ew8 eh8 brp" style="outline: var(--q) solid var(--t2);"></div>
+		<div class="bab ex0 ey0 ew8 eh8 brp" style="outline: var(--q) solid var(--t2);"></div>
+	</div>
+	<div id="tutmsg" class="bab br2 c" style="display:none;box-sizing:border-box;padding:calc(var(--q)*2);background:#000;color:#fff;border:calc(var(--q)*0.5) solid hsl(120, 99%, 50%);font-family:DAOFont;font-size:calc(var(--q)*3);touch-action:none"></div>
+</div>
 
 
 </div></div>
@@ -561,7 +566,7 @@ class Jrnstore{
 		this.save();
 	}
 	cut(tick){this.items=this.items.filter(function(e){return e[0]<=tick;});this.save();}
-	reset(){this.items=[ [0, 1, -1, 0, 12500], [0, 2, 1, 1, 1000], [0, 20, 1, 3, 54], [0, 20, 2, 3, 36], [0, 20, 3, 3, 120], ]; this.save(); }
+	reset(){this.items=[[0,1,-1,0,12500], [0,2,1,1,1000], [0,20,1,3,54], [0,20,2,3,36], [0,20,3,3,120], ]; this.save();}
 }
 var JRN=new Jrnstore();
 
@@ -644,15 +649,17 @@ function rfrUSERdataview(){
 	stepperRfrAll();
 }
 
+function alStart(){ clearForAlign('start'); mr('back4'); rfrMap(); mm('start'); }
+
+function alHelp(){ clearForAlign('help'); mr('back5'); rfrMap(); mm('help'); }
+
+function alTorg(){ clearForAlign('torg'); mr('back6'); rfrMap(); mm('torg'); }
+
+function alClear(){ clearForAlign('clear'); mr('back7'); rfrMap(); mm('clear'); }
 
 //------------------------------------------- КАРТА ----------------------------------------
 
-function alMap(){
-	clearForAlign('map');
-	mr('back1');
-	rfrMap();
-	mm('map');
-}
+function alMap(){ clearForAlign('map'); mr('back1'); rfrMap(); mm('map'); }
 
 function rfrMap(){
 	fDi('mapplayer','<span><span class="c2">$'+ST.player+'</span><sub>капитал</sub></span>');
@@ -693,13 +700,7 @@ function changeDay(d){
 
 var currshop=0;
 
-function alShop(i){
-	if(i) currshop=i;
-	clearForAlign('shop');
-	mr('back2');
-	rfrShop();
-	mm('shop');
-}
+function alShop(i){ if(i) currshop=i; clearForAlign('shop'); mr('back2'); rfrShop(); mm('shop'); }
 
 function rfrShop(){
 	let ds=datashop[currshop];
@@ -729,8 +730,8 @@ function rfrShop(){
 		s+='<div class="bab ex0 ey24 ew30 eh4 fll btw"><h6>'+dw.name+'</h6></div>';
 		if(WRE.items[id].periodic.on) s+='<div class="bab ex22 ey1 ew5 eh5 flc b2 br1 c0"><h2>'+WRE.items[id].periodic.left+'</h2></div>';
 		if(WRE.items[id].auto.on)s+='<div class="bab ex22 ey7 ew5 eh5 flc b2 br1 c0"><h2>А</h2></div>';
-		s+='<div class="bab ex1 ey20 ew8 eh3 fll"><h6 class="o2">'+(ST.demand[id]||0)+' / '+dw.demand+'</h6></div>';
-		s+='<div class="bab ex16 ey17 ew11 eh6 flr bt0 br1 '+((qty==0)?'blink61':'')+'"><h1>'+qty+'</h1></div>';
+		s+='<div class="bab ex1 ey20 ew8 eh3 fll" id=shop-card-'+id+'-d><h6>'+(ST.demand[id]||0)+' / '+dw.demand+'</h6></div>';
+		s+='<div class="bab ex16 ey17 ew11 eh6 flr bt0 br1 '+((qty==0)?'blink61':'')+'" id=shop-card-'+id+'-q><h1>'+qty+'</h1></div>';
 		s+='</div>';
 	}
 	fDi('shopgrid',s);
@@ -801,13 +802,7 @@ function btnWithdraw(){
 
 var currware=0;
 
-function alWare(id){
-	if(id) currware=id;
-	clearForAlign('ware');
-	mr('back3');
-	rfrWare();
-	mm('ware');
-}
+function alWare(id){ if(id) currware=id; clearForAlign('ware'); mr('back3'); rfrWare(); mm('ware'); }
 
 function rfrWare(){
 	if(!currware) return;
@@ -968,9 +963,9 @@ function wareNext(){
 
 //------------------------------------------- ЖУРНАЛЫ ----------------------------------------
 
-var JF={ jmap:'all', jshop:'all', jware:'all' };   // фильтры
-var JG={ jshop:'day', jware:'min' };               // группировка
-var JLIM={};                                       // сколько строк уже выведено
+var JF={ jmap:'all', jshop:'all', jware:'all' }; // фильтры
+var JG={ jshop:'day', jware:'min' }; // группировка
+var JLIM={}; // сколько строк уже выведено
 const OPNAME={1:'старт',2:'покупка точки',3:'продажа точки',4:'вложение',5:'изъятие',6:'реклама',10:'продажи',11:'отказ: нет товара',20:'закупка',21:'контракт',22:'контракт: склад полон',23:'контракт: касса пуста',25:'автозакупка',26:'авто: склад полон',27:'авто: касса пуста'};
 const BADOP=[11,22,23,26,27];
 const JBOX={jmap:'mapjgrid', jshop:'shopjgrid', jware:'warejgrid'};
@@ -981,8 +976,8 @@ function jDraw(screen){
 	if(screen=='jshop') rfrJshop();
 	if(screen=='jware') rfrJware();
 }
-// сменили фильтр или группировку: начинаем сверху
-function jReset(screen){
+
+function jReset(screen){// сменили фильтр или группировку: начинаем сверху
 	const el=byId(JBOX[screen]);
 	JLIM[el.id]=200;
 	el.scrollTop=0;
@@ -992,21 +987,13 @@ function jSet(screen, filter){ JF[screen]=filter; jReset(screen); }
 
 function jGroup(screen, g){ JG[screen]=g; jReset(screen); }
 
-function jOpen(screen, back){
-	clearForAlign(screen);
-	mr(back);
-	mm(screen);
-	jReset(screen);
-}
+function alJmap(){clearForAlign('jmap');   mr('back3'); rfrMap(); mm('jmap');  jReset('jmap'); }
 
-function alJmap(){ jOpen('jmap','back4'); }
+function alJshop(){clearForAlign('jshop'); mr('back3'); rfrMap(); mm('jshop'); jReset('jshop');}
 
-function alJshop(){ jOpen('jshop','back5'); }
+function alJware(){clearForAlign('jware'); mr('back3'); rfrMap(); mm('jware'); jReset('jware');}
 
-function alJware(){ jOpen('jware','back6'); }
-
-// подсветка: отдельно фильтр и отдельно группировка
-function jMark(screen){
+function jMark(screen){ // подсветка: отдельно фильтр и отдельно группировка
 	for(const key in JBTN[screen]){
 		const on= key===JF[screen] || key===JG[screen];
 		const el=byId(JBTN[screen][key]);
@@ -1032,25 +1019,24 @@ function jPass(filter, op, v){
 	return op=={buy:2, sell:3, invest:4, withdraw:5}[filter];
 }
 
-// все строки доступны: выводим по 200, остальные подгружаются при прокрутке вниз
-function jTable(screen, title, head, rows, foot){
+function jTable(screen, title, head, rows, foot){ // все строки доступны: выводим по 200, остальные подгружаются при прокрутке вниз
 	const el=byId(JBOX[screen]);
-	el.classList.remove('flc');          // прокручивается сам контейнер (и dragscroll тоже)
+	el.classList.remove('flc'); // прокручивается сам контейнер (и dragscroll тоже)
 	el.style.overflow='auto';
 	const tr=function(r){ return '<tr><td>'+r.join('</td><td>')+'</td></tr>'; };
 	const lim=JLIM[el.id]||200;
 	let body='';
-	for(let i=rows.length-1; i>=0 && i>=rows.length-lim; i--) body+=tr(rows[i]);   // новые сверху
+	for(let i=rows.length-1; i>=0 && i>=rows.length-lim; i--) body+=tr(rows[i]); // новые сверху
 	if(!rows.length) body='<tr><td colspan="'+head.length+'">записей нет</td></tr>';
 	const html='<table style="width:100%;text-align:center;border-collapse:collapse;font-size:calc(var(--q)*2.4)">'+
 		'<thead style="position:sticky;top:0;background:#000">'+
 		'<tr><td colspan="'+head.length+'">'+title+' · записей: '+rows.length+'</td></tr>'+
 		'<tr class="c2">'+tr(head).slice(4)+tr(foot)+'</thead><tbody>'+body+'</tbody></table>';
-	if(el.jhtml!==html){                 // ничего не изменилось - не перерисовываем
+	if(el.jhtml!==html){ // ничего не изменилось - не перерисовываем
 		const pos=el.scrollTop, height=el.scrollHeight;
 		el.innerHTML=html;
 		el.jhtml=html;
-		if(pos>0) el.scrollTop=pos+(el.scrollHeight-height);   // не даём строкам уезжать из-под пальца
+		if(pos>0) el.scrollTop=pos+(el.scrollHeight-height); // не даём строкам уезжать из-под пальца
 	}
 	el.onscroll=function(){
 		if(lim<rows.length && el.scrollTop+el.clientHeight>el.scrollHeight-100){
@@ -1139,324 +1125,6 @@ function rfrJware(){
 }
 
 
-//------------------------------------------- ОБУЧЕНИЕ: ШАГИ ----------------------------------------
-// screen: map shop ware jmap jshop jware   shop, ware: номера   modal: id окна
-// el: id или селектор того, что поднять над подложкой   x y w: место и ширина диалога в q
-// done: условие из TUTDONE (если уже выполнено - повторно не нажимаем)   set: значения степперов
-// click:false - только показать, не нажимать
-
-const TUTSTEPS0=[
-{"screen":"map","x":24,"y":54,"w":60,"text":"За краем всех карт лежит остров,<br>\nчто сам выбирает своих гостей.<br>\nНезримая стена не позволяет<br>\nсойти на берег мужчинам.<br>\nИ он стал лакомым местечком<br>\nдля отчаянных авантюристок.<br>\nСюда стекаются со всего света:<br>\nвоительницы, чародейки, жрицы.<br>\nЗа сокровищами, совершенно<br>\nнедоступными нигде более.","click":false},
-{"screen":"map","x":24,"y":58,"w":60,"text":"Но судьба любит шутить.<br>\nТвой корабль разбился о рифы.<br>\nИ остров принял тебя!<br>\nВпрочем, не спеши радоваться.<br>\nНи клинок, ни заклятье, ни лук<br>\nне покорятся твоей руке.<br>\nЗато тебе дан дар,<br>\nчто острее стали —<br>\nдар торговца.","click":false},
-{"screen":"map","x":24,"y":65,"w":60,"text":"Больших магазинов здесь пока нет,<br>\nзато вокруг — десятки<br>\nочаровательных покупательниц,<br>\nизнывающих без привычного<br>\nматерикового ассортимента.<br>\nА что ещё нужно тому,<br>\nкто умеет продавать мечту?","click":false},
-{"screen":"map","x":24,"y":55,"w":60,"text":"Добро пожаловать в город.<br>\nЗдесь сходятся дороги и<br>\nсудьбы самых разных людей.<br>\nКто-то возвращается<br>\nиз опасного похода,<br>\nкто-то только собирается<br>\nв него отправиться.<br>\nА пока они здесь —<br>\nим нужно есть, пить и<br>\nпокупать всякую всячину.","click":false},
-{"screen":"map","x":24,"y":55,"w":60,"text":"Кто знает, быть может,<br>\nоднажды весь остров<br>\nбудет покупать<br>\nвсе товары исключительно<br>\nу тебя?","click":false},
-{"screen":"map","x":18,"y":9,"w":50,"text":"Капитал — твои<br>\nличные средства.","el":"mapplayer","click":false},
-{"screen":"map","x":54,"y":36,"w":60,"text":"Вот она,<br>\nтвоя первая торговая точка<br>\nотмечена на карте.<br>\nВсего лишь небольшая пекарня.<br>\nС неё и начнём.","el":"#mapgrid [onclick=\"alShop(1);\"]"},
-{"screen":"shop","shop":1,"x":33,"y":51,"w":60,"text":"Твоя пекарня.<br>\nНеказистая, зато собственная.<br>\nПокупатели приходят сами.<br>\nТвоя задача — сделать так,<br>\nчтобы им было что купить.","click":false},
-{"screen":"shop","shop":1,"x":15,"y":16,"w":60,"text":"Касса — деньги самого заведения.<br>\nИз неё оплачиваются закупки<br>\nи другие нужды пекарни.","el":"shopcash","click":false},
-{"screen":"shop","shop":1,"x":14,"y":17,"w":60,"text":"Запомни одну важную вещь:<br>\nденьги у тебя и деньги пекарни —<br>\nне одно и то же.<br>\nБогатый хозяин с пустой кассой —<br>\nне самый успешный торговец.<br>\nА полная касса ещё не означает,<br>\nчто хозяин богат.","el":"shopcash","click":false},
-{"screen":"shop","shop":1,"x":35,"y":39,"w":60,"text":"На полках уже лежат <br>\nпервые товары:<br>\nхлеб, булочки и пироги.<br>\nУ каждого свой спрос<br>\nи остатки на складах.","el":"shopgrid","click":false},
-{"screen":"shop","shop":1,"x":35,"y":51,"w":60,"text":"А вот и первые посетители!<br>\nКаждый покупатель приходит<br>\nсо своими желаниями.<br>\nЕсли нужный товар есть в<br>\nналичии, сделка состоится:<br>\nтовар покинет склад,<br>\nа деньги отправятся в кассу.","el":"shopgrid","click":false},
-{"screen":"shop","shop":1,"el":"shop-card-1","x":28,"y":40,"w":60,"text":"Полки пусты. Откроем Хлеб."},
-{"screen":"ware","shop":1,"ware":1,"el":".xware[onclick=\"alBuyOnce();\"]","x":35,"y":75,"w":60,"text":"Нужно закупить товар."},
-{"screen":"ware","shop":1,"ware":1,"modal":"mbuyonce","set":{"mbuyoncestepper":10},"el":"#mbuyonce [onclick=\"btnBuyOnce();\"]","x":13,"y":77,"w":60,"text":"Берём 2 штуки."},
-{"screen":"ware","shop":1,"ware":1,"el":"warebtnperiodic","x":19,"y":11,"w":60,"text":"Чтобы не бегать каждый день, есть контракт."},
-{"screen":"ware","shop":1,"ware":1,"modal":"mperiodic","set":{"mperiodicqtystepper":5,"mperiodicdaysstepper":3},"el":"#mperiodic [onclick=\"btnPeriodicSave();\"]","x":13,"y":87,"w":60,"text":"5 штук каждое утро, 3 дня."},
-{"screen":"shop","shop":1,"el":".xshop[onclick=\"alJshop();\"]","x":19,"y":3,"w":60,"text":"В журнале точки видна каждая продажа, закупка и отказ."},
-{"screen":"jshop","shop":1,"el":".xjshop[onclick=\"alShop();\"]","x":13,"y":69,"w":60,"text":"Вернёмся в точку."},
-{"screen":"shop","shop":1,"el":".xshop[onclick=\"alMap();\"]","x":11,"y":69,"w":60,"text":"А теперь на карту."},
-{"screen":"map","el":".xmap[onclick=\"changeDay(1);\"]","x":40,"y":75,"w":60,"text":"Перемотка на день вперёд. Удачи в делах!","click":false}
-];
-
-const TUTDONE={
-	owned:    function(st){ return ST.shop[st.shop]!==false; },
-	stock:    function(st){ return ST.ware[st.ware]>0; },
-	contract: function(st){ return WRE.items[st.ware].periodic.on; }
-};
-
-const TUTSCREENS=['map','shop','ware','jmap','jshop','jware'];
-
-const TUTMODALS={'':null, mbuy:function(){alBuy();}, msell:function(){alSell();}, minvest:function(){alInvest();}, mwithdraw:function(){alWithdraw();},	mbuyonce:function(){alBuyOnce();}, madvert:function(){alAd();}, mperiodic:function(){alPeriodic();}, mauto:function(){alAutomation();}, modalblackmarket:function(){alBlackMarket();}};
-
-//------------------------------------------- ОБУЧЕНИЕ: ЛОГИКА ----------------------------------------
-
-var TUTSTEPS=[];
-var TUT={ step:-1, edit:false, time:0, box:null, msg:null, copy:'', html:'', note:'' };
-
-function tutInit(){
-	TUTSTEPS=ls.TUTSTEPS || JSON.parse(JSON.stringify(TUTSTEPS0));
-	const c=byId('tutcontainer');
-	c.style.cssText='position:fixed; left:0; top:0; width:0; height:0; z-index:901;';
-	//byId('tutback').style.zIndex=900;
-	c.innerHTML='<style>#tutbox{position:fixed;cursor:pointer;display:none} #tutbox *{pointer-events:none!important}</style>'+
-		'<div id="tutbox"><div class="bab ex0 ey0 ew8 eh8 brp" style="outline: var(--q) solid var(--t2);"></div><div class="bab ex0 ey0 ew8 eh8 brp" style="outline: var(--q) solid var(--t2);"></div><div class="bab ex0 ey0 ew8 eh8 brp" style="outline: var(--q) solid var(--t2);"></div></div>'+
-		'<div id="tutmsg" style="position:fixed;display:none;box-sizing:border-box;padding:calc(var(--q)*2);background:#000;color:#fff;border:calc(var(--q)*0.5) solid var(--c2);border-radius:calc(var(--q)*2);text-align:center;font-family:DAOFont;font-size:calc(var(--q)*3);touch-action:none"></div>';
-	TUT.box=byId('tutbox');
-	TUT.msg=byId('tutmsg');
-	TUT.box.onclick=tutNext;// клик по поднятому элементу = "Дальше"
-	TUT.msg.onclick=function(e){
-		const act=e.target.getAttribute('data-tut');
-		if(act=='next') tutNext();
-		if(act=='back') tutGo(TUT.step-1);
-	};
-	TUT.msg.onpointerdown=tutDrag;
-	const step=(typeof ls.TUT==='number')? ls.TUT : 0;
-	if(step>=0) tutGo(step);
-}
-
-
-function tutStart(){ tutGo(0); }// сброс из черного рынка
-
-function tutGo(step){
-	if(step<0 || step>=TUTSTEPS.length) return tutEnd();
-	TUT.step=step;
-	TUT.note='';
-	TUT.copy='';
-	TUT.time=0;
-	if(!TUT.edit) ls.TUT=step;
-	tutOpen(TUTSTEPS[step]);
-	//byId('tutback').classList.toggle('minhide', TUT.edit);
-	mr('tutback')
-	tutRfr();
-}
-
-function tutEnd(){
-	console.log('tutEnd');
-	TUT.step=-1;
-	ls.TUT=-1;
-	ml('tutback');
-	ml('tutbox');
-	ml('tutmsg');
-	//TUT.box.style.display='none';
-	//TUT.msg.style.display='none';
-}
-
-// принудительно открыть экран и окно шага
-function tutOpen(st){
-	while(mocount>0) mx();
-	if(st.shop) currshop=st.shop;
-	if(st.ware) currware=st.ware;
-	if(st.screen=='map') alMap();
-	if(st.screen=='shop') alShop(currshop||1);
-	if(st.screen=='ware') alWare(currware||1);
-	if(st.screen=='jmap') alJmap();
-	if(st.screen=='jshop') alJshop();
-	if(st.screen=='jware') alJware();
-	if(st.modal && TUTMODALS[st.modal]) TUTMODALS[st.modal]();
-	for(const id in st.set||{}) stepperOpen(id, st.set[id]);
-}
-
-// элемент шага: по id или по селектору
-function tutEl(st){
-	if(!st.el) return null;
-	try{ return byId(st.el) || qU(st.el); }catch(e){ return null; }
-}
-
-function tutNext(){
-	if(TUT.edit) return tutGo(Math.min(TUT.step+1, TUTSTEPS.length-1));
-	const st=TUTSTEPS[TUT.step], done=TUTDONE[st.done], el=tutEl(st);
-	if(st.click!==false && el && !(done && done(st))){
-		el.click(); // нажимаем за игрока
-		if(done && !done(st)){ // не получилось (нет денег, места)
-			const why=mostorage[mocount-1]=='malert' ? byId('malertmess').innerHTML : '';
-			tutGo(TUT.step);
-			TUT.note=why||'Не получилось выполнить действие';
-			return;
-		}
-	}
-	tutGo(TUT.step+1);
-}
-
-// вызывается из animate(): держим копию элемента точно над оригиналом
-function tutRfr(){
-	if(TUT.step<0 || performance.now()-TUT.time<100) return;
-	TUT.time=performance.now();
-	const st=TUTSTEPS[TUT.step];
-	const el=tutEl(st);
-	const r=el ? el.getBoundingClientRect() : null;
-	const box=TUT.box;
-	if(r && r.width && r.top<rh){
-		box.style.display='block';
-		box.style.left=r.left+'px';
-		box.style.top=r.top+'px';
-		box.style.width=r.width+'px';
-		box.style.height=r.height+'px';
-		box.style.zIndex=1;
-		box.style.outline=TUT.edit? '3px solid red' : 'calc(var(--q)*0.8) solid var(--c2)';
-		box.style.pointerEvents=TUT.edit? 'none' : 'auto';
-		const key=el.outerHTML+r.width+'x'+r.height;
-		if(TUT.copy!==key){
-			TUT.copy=key;
-			box.innerHTML='';
-			if(!TUT.edit){
-				const c=el.cloneNode(true);
-				c.removeAttribute('id');
-				c.removeAttribute('onclick');
-				c.classList.remove('maxhide','hov');
-				const w=el.offsetWidth, h=el.offsetHeight;
-				c.style.cssText+=';position:absolute; margin:0; transition:none; left:'+((r.width-w)/2)+'px; top:'+((r.height-h)/2)+'px; width:'+w+'px; height:'+h+'px; background-color:#000;';
-				box.appendChild(c);
-			}
-		}
-	}else box.style.display='none';
-
-	const b=function(act,name){ return '<button data-tut="'+act+'" style="margin:calc(var(--q)*1);padding:calc(var(--q)*1) calc(var(--q)*4);font:inherit;cursor:pointer">'+name+'</button>'; };
-	const done=TUTDONE[st.done];
-	const html=st.text+(TUT.note?'<br><span style="color:var(--c1)">'+TUT.note+'</span>':'')+(done && done(st)?'<br><span class="c2">уже сделано</span>':'')+
-		'<br>'+(TUT.step>0?b('back','Назад'):'')+b('next', TUT.step<TUTSTEPS.length-1?'Дальше':'Готово')+
-		'<br><small>'+(TUT.step+1)+' / '+TUTSTEPS.length+'</small>';
-	const m=TUT.msg;
-	if(TUT.html!==html){ TUT.html=html; m.innerHTML=html; }
-	m.style.display='block';
-	m.style.zIndex=2;
-	m.style.left='calc(var(--dlef) + var(--q)*'+st.x+')';
-	m.style.top='calc(var(--dtop) + var(--q)*'+st.y+')';
-	m.style.width='calc(var(--q)*'+st.w+')';
-}
-
-//------------------------------------------- ОБУЧЕНИЕ: РЕДАКТОР ----------------------------------------
-
-var TUTPICK=false;
-
-function tutEdit(){
-	if(TUT.edit) return;
-	TUT.edit=true;
-	const d=document.createElement('div');
-	d.id='tutpanel';
-	d.style.cssText='position:fixed;right:0;top:0;z-index:3000;width:270px;max-height:100%;overflow:auto;background:#111;color:#fff;font:13px sans-serif;padding:6px;user-select:text;-webkit-user-select:text';
-	d.onmousedown=d.onselectstart=function(e){ e.stopPropagation(); };  // чтобы поля принимали ввод
-	document.body.appendChild(d);
-	tutGo(Math.max(0,TUT.step));
-	tutPanel();
-}
-
-function tutPanel(){
-	const st=TUTSTEPS[TUT.step];
-	const opt=function(list,cur){ return list.map(function(v){ return '<option value="'+v+'"'+(v==(cur||'')?' selected':'')+'>'+(v||'—')+'</option>'; }).join(''); };
-	const row=function(name,html){ return '<div style="margin:3px 0">'+name+' '+html+'</div>'; };
-	const inp=function(k,w){ return '<input data-k="'+k+'" style="width:'+w+'px" value="'+String(st[k]===undefined?'':st[k]).replace(/"/g,'&quot;')+'">'; };
-	const b=function(a,n){ return '<button data-a="'+a+'" style="margin:2px;padding:3px 6px">'+n+'</button>'; };
-	const d=byId('tutpanel');
-	d.innerHTML='<b>Шаг '+(TUT.step+1)+' из '+TUTSTEPS.length+'</b><br>'+b('prev','◀')+b('next','▶')+b('add','+ шаг')+b('del','удалить')+b('up','выше')+b('down','ниже')+
-		row('Текст','<textarea data-k="text" style="width:100%;height:60px">'+st.text+'</textarea>')+
-		row('Экран','<select data-k="screen">'+opt(TUTSCREENS,st.screen)+'</select>')+
-		row('Точка',inp('shop',40)+' товар '+inp('ware',40))+
-		row('Окно','<select data-k="modal">'+opt(Object.keys(TUTMODALS),st.modal)+'</select>')+
-		row('Элемент',inp('el',180)+b('pick',TUTPICK?'щёлкните по нему':'выбрать мышью'))+
-		row('Готово, если','<select data-k="done">'+opt([''].concat(Object.keys(TUTDONE)),st.done)+'</select>')+
-		row('Нажимать','<input type="checkbox" data-k="click"'+(st.click!==false?' checked':'')+'>')+
-		row('x',inp('x',40)+' y '+inp('y',40)+' w '+inp('w',40))+
-		row('Степперы',"<input data-k=\"set\" style=\"width:180px\" value='"+(st.set?JSON.stringify(st.set):'')+"'>")+
-		'<div>Диалог можно перетаскивать мышью.</div>'+b('code','Код')+b('orig','Вернуть из файла')+b('close','Закрыть')+
-		'<textarea id="tutcode" style="display:none;width:100%;height:160px"></textarea>';
-	d.onchange=tutField;
-	d.onclick=tutAct;
-}
-
-function tutSave(){ ls.TUTSTEPS=TUTSTEPS; }
-
-function tutField(e){
-	const k=e.target.getAttribute('data-k');
-	if(!k) return;
-	const st=TUTSTEPS[TUT.step];
-	let v=e.target.value;
-	if(k=='click'){ if(e.target.checked) delete st.click; else st.click=false; }
-	else if(k=='set'){
-		try{ if(v) st.set=JSON.parse(v); else delete st.set; }catch(err){ return alert('Пример: {"mbuyoncestepper":10}'); }
-	}else{
-		if(['x','y','w','shop','ware'].includes(k) && v!=='') v=Number(v);
-		if(v==='' && k!='text') delete st[k]; else st[k]=v;
-	}
-	tutSave();
-	tutGo(TUT.step);
-}
-
-function tutAct(e){
-	const a=e.target.getAttribute('data-a');
-	if(!a) return;
-	let i=TUT.step;
-	if(a=='prev') i=Math.max(0,i-1);
-	if(a=='next') i=Math.min(TUTSTEPS.length-1,i+1);
-	if(a=='add'){ const n=JSON.parse(JSON.stringify(TUTSTEPS[i])); n.text='Новый шаг'; TUTSTEPS.splice(++i,0,n); }
-	if(a=='del' && TUTSTEPS.length>1){ TUTSTEPS.splice(i,1); i=Math.min(i,TUTSTEPS.length-1); }
-	if(a=='up' && i>0){ TUTSTEPS.splice(i-1,0,TUTSTEPS.splice(i,1)[0]); i--; }
-	if(a=='down' && i<TUTSTEPS.length-1){ TUTSTEPS.splice(i+1,0,TUTSTEPS.splice(i,1)[0]); i++; }
-	if(a=='orig'){ localStorage.removeItem('TUTSTEPS'); TUTSTEPS=JSON.parse(JSON.stringify(TUTSTEPS0)); i=0; }
-	if(a=='pick'){ TUTPICK=true; return tutPanel(); }
-	if(a=='code'){
-		const t=byId('tutcode');
-		t.style.display='block';
-		t.value='const TUTSTEPS0=[\n'+TUTSTEPS.map(function(s){ return JSON.stringify(s); }).join(',\n')+'\n];';
-		t.select();
-		return;
-	}
-	if(a=='close'){
-		TUT.edit=false;
-		TUTPICK=false;
-		byId('tutpanel').remove();
-		return tutEnd();
-	}
-	if(a!='orig') tutSave();
-	tutGo(i);
-	tutPanel();
-}
-
-// селектор для элемента, по которому щёлкнули
-function tutSelector(t){
-	const el=t.closest('[onclick],[id]');
-	if(!el) return '';
-	if(el.id) return el.id;
-	const click=el.getAttribute('onclick');
-	const screen=[...el.classList].find(function(c){ return /^x(map|shop|ware|jmap|jshop|jware)$/.test(c); });
-	if(click && screen) return '.'+screen+'[onclick="'+click+'"]';
-	const up=el.parentElement.closest('[id]');
-	return up && click ? '#'+up.id+' [onclick="'+click+'"]' : '';
-}
-
-document.addEventListener('click', function(e){
-	if(!TUTPICK || e.target.closest('#tutpanel')) return;
-	e.preventDefault();
-	e.stopPropagation(); // игра этот щелчок не получает
-	const sel=tutSelector(e.target);
-	if(!sel) return;
-	TUTPICK=false;
-	TUTSTEPS[TUT.step].el=sel;
-	TUT.copy='';
-	tutSave();
-	tutPanel();
-}, true);
-
-// в редакторе диалог таскается мышью
-function tutDrag(e){
-	if(!TUT.edit || TUTPICK) return;
-	const st=TUTSTEPS[TUT.step], r=TUT.msg.getBoundingClientRect();
-	const dx=e.clientX-r.left, dy=e.clientY-r.top;
-	const move=function(ev){
-		st.x=Math.round((ev.clientX-dx-dlef)/qq);
-		st.y=Math.round((ev.clientY-dy-dtop)/qq);
-		TUT.time=0;
-		tutRfr();
-	};
-	const up=function(){
-		document.removeEventListener('pointermove', move);
-		document.removeEventListener('pointerup', up);
-		tutSave();
-		tutPanel();
-	};
-	document.addEventListener('pointermove', move);
-	document.addEventListener('pointerup', up);
-}
-
-
-
-
-
-
-
-
-
-
 // ---------- черный рынок
 
 function alBlackMarket(){
@@ -1464,7 +1132,7 @@ function alBlackMarket(){
 }
 
 function bmAddMoney(){
-	JRN.add(TIME.tick, 1, -1, 0, 100000);   // op:1 — старт/пополнение
+	JRN.add(TIME.tick, 1,-1,0,100000); // op:1 — старт/пополнение
 	rfrUSERdataview();
 	mc();
 	alMap();
@@ -1585,7 +1253,6 @@ function flyMoney(id, text, color){
 	el.animate([{transform:'translateY(0)', opacity:1},{transform:'translateY('+(-92*qq)+'px)', opacity:0}], {duration:5500, easing:'ease-out'}).onfinish=function(){ el.remove(); };
 }
 
-
 function spawnBuyer(shop, id, ok){
 	const n=~~(rand(100*performance.now()+id)*32);
 	const el=document.createElement('div');
@@ -1682,7 +1349,7 @@ function runMorning(){
 		if(ST.shop[dataware[id].shop]===false) continue;
 		const w=WRE.items[id];
 		if(w.periodic.on && w.periodic.left>0){
-			tryOrder(id, w.periodic.qty, 21, 22, 23, 0, 0);
+			tryOrder(id, w.periodic.qty,21,22,23,0,0);
 			w.periodic.left--;
 			if(w.periodic.left<=0) w.periodic.on=false;
 			WRE.save();
@@ -1737,8 +1404,6 @@ function animate(){
 	requestAnimationFrame(animate);
 }
 
-
-
 //------------------------------------------- ИНИЦИАЛИЗАЦИЯ ----------------------------------------
 
 interfaceresize();
@@ -1749,8 +1414,6 @@ rfrTime();
 requestAnimationFrame(animate);
 alMap();
 tutInit();
-
-
 
 </script>
 </body>
