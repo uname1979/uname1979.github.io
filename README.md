@@ -11,23 +11,23 @@
 
 ## Скриншоты
 
-![Карта](screenshots/map.webp)
+![Карта](img/screenshots/map.webp)
 
-![Точка](screenshots/shop.webp)
+![Точка](img/screenshots/shop.webp)
 
-![Товар](screenshots/ware.webp)
+![Товар](img/screenshots/ware.webp)
 
-![Журнал игрока](screenshots/jmap.webp)
+![Журнал игрока](img/screenshots/jmap.webp)
 
-![Журнал магазина](screenshots/jshop.webp)
+![Журнал магазина](img/screenshots/jshop.webp)
 
-![Журнал товара](screenshots/jware.webp)
+![Журнал товара](img/screenshots/jware.webp)
 
-![Модалка контракта](screenshots/periodic.webp)
+![Модалка контракта](img/screenshots/periodic.webp)
 
-![Автоматизация](screenshots/auto.webp)
+![Автоматизация](img/screenshots/auto.webp)
 
-![Обучение](screenshots/tutorial.webp)
+![Обучение](img/screenshots/tutorial.webp)
 
 ---
 
