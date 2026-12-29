@@ -336,6 +336,6 @@ Licensed under the MIT License. See [LICENSE.md](LICENSE.md).
 
 ## История работы с AI
 
-См. [AI_HISTORY.md](https://chat.deepseek.com/share/eiquf6r85cf5qdgtas).
+См. [AI_HISTORY](https://chat.deepseek.com/share/eiquf6r85cf5qdgtas).
 
 
