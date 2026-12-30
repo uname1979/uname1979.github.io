@@ -16,6 +16,7 @@
     "lib": "lib"
   },
   "scripts": {
+    "dev": "reload -b-d"
     "test": "echo \"Error: no test specified\" && exit 1"
   }
 }
