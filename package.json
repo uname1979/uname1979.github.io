@@ -1,0 +1,21 @@
+{
+  "name": "uname1979.github.io",
+  "version": "1.0.0",
+  "description": "Игра про магазин, учёт и автоматизацию: игрок начинает с ларька, покупает торговые точки, закупает товар, следит за спросом и развивает торговую сеть.",
+  "homepage": "https://github.com/uname1979/uname1979.github.io#readme",
+  "bugs": {
+    "url": "https://github.com/uname1979/uname1979.github.io/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uname1979/uname1979.github.io.git"
+  },
+  "type": "commonjs",
+  "main": "index.js",
+  "directories": {
+    "lib": "lib"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
